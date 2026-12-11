@@ -158,6 +158,8 @@ section{padding:56px 0}
 .shot figcaption b{display:block;color:var(--ink);font-size:16px}
 .swipe{font-size:14px;color:var(--muted);margin:4px 0 0}
 .demo-note{font-size:14px;color:var(--muted);margin-top:8px}
+.samples{margin-top:22px;max-width:44em}
+.samples a{font-weight:700}
 @media (min-width:900px){
   .shots{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible;margin:32px 0 0;padding:8px 0 0;gap:28px}
   .shot{max-width:none}
@@ -190,6 +192,35 @@ section{padding:56px 0}
 .faq summary:focus-visible{outline-offset:-3px}
 .faq .ans{padding:0 20px 18px;color:var(--text)}
 .faq .ans p:last-child{margin-bottom:0}
+
+/* web_dec11: what works with no signal, coming next, the individual path, the AI table */
+.offline{background:var(--canvas)}
+.off-grid{display:grid;gap:18px;margin-top:20px}
+@media (min-width:760px){.off-grid{grid-template-columns:1fr 1fr}}
+.off-col{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:20px 22px;border-top:6px solid var(--yellow)}
+.off-col+.off-col{border-top-color:var(--line)}
+.off-col h3{margin:0 0 8px;font-size:22px}
+.off-col ul{margin:0;padding-left:20px}
+.off-col li{padding:4px 0}
+.off-note{max-width:44em;color:var(--muted);margin-top:16px}
+.next{padding-top:40px;padding-bottom:8px}
+.next ul{max-width:44em;padding-left:20px}
+.next li{padding:4px 0}
+.solo{background:var(--card);border-top:1px solid var(--rule)}
+.solo .wrap>div{max-width:760px}
+fieldset.pick{display:flex;flex-wrap:wrap;gap:4px 22px;border:0;margin:0;padding:0;min-width:0}
+fieldset.pick legend{font-weight:700;margin-bottom:2px;padding:0;width:100%}
+.field.pick label,.field.check label{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px;margin:0}
+.field.pick input,.field.check input{width:24px;height:24px;min-height:0;padding:0;margin:0;flex:none;appearance:auto;-webkit-appearance:auto;accent-color:var(--ink)}
+.field.check label{font-weight:400;align-items:flex-start;line-height:1.45}
+.field.check label>span{flex:1}
+.field.check input{margin-top:2px}
+.ai-table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:16px}
+.ai-table th,.ai-table td{border-bottom:1px solid var(--rule);padding:9px 6px;text-align:left;vertical-align:top}
+.ai-table thead th{font-size:14px;color:var(--muted);font-weight:700}
+.ai-table td.num,.ai-table th.num{text-align:right;white-space:nowrap}
+.ai-table tbody th{font-weight:600}
+@media (max-width:420px){.ai-table td .opt{display:block;white-space:normal}}
 
 /* form */
 .signup{background:var(--card);border-top:1px solid var(--rule)}
@@ -331,7 +362,7 @@ form{display:grid;gap:18px}
      "name": "Does it work with no signal?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. Runs, calculators and permits work with no signal. Records save on the phone and send when signal is back. The AI features, signing in and anything shared with the office need signal, and until a record has sent, the only copy is on that phone."
+      "text": "Yes. Runs, calculators and permits work with no signal. Records save on the phone and send when signal is back. The AI features, signing in and anything shared with the office need signal, and until a record has sent, the only copy is on that phone. The full list."
      }
     },
     {
@@ -339,7 +370,7 @@ form{display:grid;gap:18px}
      "name": "What does it cost?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "The company plan is $99 a month for your company and 5 people, and $12 a month for each extra person, plus applicable tax. Try it free for 30 days first: your company account plus 6 people, with no credit card, and nothing is charged automatically. A pipelayer on his own can get the individual plan: $15 a month or $144 a year. The calculators and guides on this site are free, with no account."
+      "text": "The company plan is $99 a month for your company and 5 people, and $12 a month for each extra person, plus applicable tax. Try it free for 30 days first: your company account plus 6 people, with no credit card, and nothing is charged automatically. Keeping all 6 trial people on the company plan is $99 + $12 = $111 a month, plus tax. A pipelayer on his own can get the individual plan: $15 a month or $144 a year, and the first 30 days are free. The calculators and guides on this site are free, with no account."
      }
     },
     {
@@ -347,7 +378,7 @@ form{display:grid;gap:18px}
      "name": "How do I get it on my phone?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "It works on iPhone and Android and it isn't in the app store. Ask for a trial and Thomas sets up your company and emails an invite to whoever will run it. They open the link, choose a password, and add the crew from the app. The app then shows how to put it on the home screen so it opens like any other app. On an iPhone: open it in Safari, tap ••• and then Share (or Share, if you see it), then Add to Home Screen. On Android: tap Install App in Chrome. Do this the first time where there's signal."
+      "text": "It works on iPhone and Android. It's a web app, so it isn't in the app store: it installs straight from the link, with nothing to download from a store and no store account. For a crew, ask for a trial: Thomas sets up your company and emails an invite to whoever will run it. Just you: start your own plan and the invite comes by email. Open the link, choose a password, and the app opens. Then put it on the home screen so it opens like any other app. iPhone: open the link in Safari, tap the Share button (the square with an arrow pointing up; on newer iPhones tap ••• first), then Add to Home Screen. Android: open it in Chrome, tap the ⋮ menu, then Install app (or Add to Home screen). Do this the first time where there's signal."
      }
     },
     {
@@ -364,14 +395,6 @@ form{display:grid;gap:18px}
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "Crews that put sewer, storm drain and water pipe in the ground, and the people they report to. The pipelayer gets the grade sheet, check shots, the delay log and the permit. The foreman gets his crew's progress and a daily report that's already filled in. The superintendent, PM and office get every job, every signed report and the run records. See grade and cut sheets, daily reports and confined space permits."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Who's behind it?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "A pipelayer and underground foreman built it, and he's the one who answers: call or text (909) 435-5250 or email tfontaine@pipelayersbible.com."
      }
     },
     {
@@ -395,7 +418,7 @@ form{display:grid;gap:18px}
      "name": "What does the AI do and how much can I use it?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "The AI reads survey stake photos, cut sheets and 811 tickets into the app, and answers civil work questions in Ask. You check what it reads before you use it. Each person on a company plan gets up to 25 AI requests a day (8 of them Ask questions) and 150 a month. The company account gets 5 a day. The individual plan gets 15 a day and 50 a month. During the free trial each person gets up to 30 a day. The app tells you when a limit is reached and when it resets."
+      "text": "The AI reads survey stake photos, cut sheets and 811 tickets into the app, and answers civil work questions in Ask. You check what it reads before you use it. One question to Ask, or one photo, cut sheet or ticket read, is one request. Each person on a company plan: 25 a day (8 of them Ask), 150 a month. The company account itself: 5 a day, 30 a month. Individual plan: 15 a day (5 of them Ask), 50 a month. Free trial, each person: 30 a day. A company also shares 12 a day and 60 a month for each person on its plan, so one person can use more on a busy day while the shared amount lasts. The app shows the same numbers in Settings, and tells you when a limit is reached and when it resets."
      }
     },
     {
@@ -435,7 +458,7 @@ form{display:grid;gap:18px}
      "name": "What happens after 30 days?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Nothing is charged automatically, and there's no card on file to charge. To keep it, the company plan is $99 a month for your company and 5 people, $12 a month for each extra person. Records already sent stay in your company's account and stay readable. If you don't continue, new runs wait on each phone until the company starts a plan."
+      "text": "Nothing is charged automatically, and there's no card on file to charge. To keep it, see what it costs. Records already sent stay in your company's account and stay readable. If you don't continue, new runs wait on each phone until the company starts a plan."
      }
     }
    ]
@@ -453,11 +476,11 @@ form{display:grid;gap:18px}
       <img src="/img/logo-96.png" width="40" height="40" alt="">
       <span><small>The</small>Pipelayer's Bible</span>
     </a>
-    <nav class="site-nav" aria-label="Main"><ul><li><a href="/" aria-current="page">Home</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/guides/">Guides</a></li><li><a href="/#start" class="nav-cta">Start a free trial</a></li></ul></nav>
+    <nav class="site-nav" aria-label="Main"><ul><li><a href="/" aria-current="page">Home</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/guides/">Guides</a></li><li><a href="/#start" class="nav-cta">Try it free</a></li></ul></nav>
     <a class="top-signin" href="https://app.pipelayersbible.com">Sign in</a>
     <a class="top-call" href="tel:+19094355250" aria-label="Call Thomas at (909) 435-5250">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
-      <span class="word">Call</span><span class="num">(909) 435-5250</span>
+      <span class="word">Call</span> <span class="num">(909) 435-5250</span>
     </a>
   </div>
 </header>
@@ -469,9 +492,10 @@ form{display:grid;gap:18px}
         <h1 id="hero-title">Grade sheets, confined space permits and daily reports on your crew's phones. <span>Works with no signal.</span></h1>
         <p class="hero-sub">A phone app built for underground pipe crews. The day's work, with its delay log, reaches the foreman and the office without anyone retyping it.</p>
         <div class="hero-ctas">
-          <a class="btn btn-primary" href="#start">Start a free trial</a>
+          <a class="btn btn-primary" href="#start">Try it with my crew</a>
+          <a class="btn btn-ghost" href="#solo">Get it for myself</a>
         </div>
-        <p class="hero-note">30 days free for your company and 6 people. No credit card. Built by an underground foreman.</p>
+        <p class="hero-note">Crew: 30 days free for your company and 6 people. Just you: start today, the first 30 days are free. No credit card either way. Built by an underground foreman.</p>
       </div>
       <div class="hero-phone phone">
         <img src="/img/shot-office-busy.webp" width="560" height="1212" decoding="async" alt="Company Home in the app for an example company: 4 active runs and 1 active permit under Live now, 5 daily reports signed today, 3 delays and extra work, and 5 jobs underway starting with Main St Sewer Replacement">
@@ -485,11 +509,34 @@ form{display:grid;gap:18px}
       <h2 id="quick-title" class="sr">Quick answers</h2>
       <dl>
         <div><dt>Who it's for</dt><dd>Sewer, storm drain and water crews: pipelayers, foremen, superintendents and the office.</dd></div>
-        <div><dt>What it costs</dt><dd>$99 a month for your company and 5 people, $12 for each extra person. 30-day free trial, no card. <a href="#q-cost">More</a></dd></div>
-        <div><dt>Getting it</dt><dd>iPhone and Android, no app store. It installs from an invite link. <a href="#q-phone">How</a></dd></div>
-        <div><dt>No signal</dt><dd>Runs, calculators and permits work offline and send later. <a href="#q-signal">Details</a></dd></div>
+        <div><dt>What it costs</dt><dd>Company: $99 a month for your company and 5 people, $12 for each extra person. Just you: $15 a month. 30 days free, no card. <a href="#q-cost">More</a></dd></div>
+        <div><dt>Getting it</dt><dd>iPhone and Android, no app store. It installs from the link in your invite email. <a href="#q-phone">How</a></dd></div>
+        <div><dt>No signal</dt><dd>Runs, calculators and permits work offline and send later. <a href="#offline">What needs signal</a></dd></div>
         <div><dt>Who built it</dt><dd>A pipelayer and underground foreman. Call or text <a href="tel:+19094355250">(909) 435-5250</a>.</dd></div>
       </dl>
+    </div>
+  </section>
+
+  <section class="offline" id="offline" aria-labelledby="offline-title">
+    <div class="wrap">
+      <h2 id="offline-title">With no signal, and what needs signal</h2>
+      <div class="off-grid">
+        <div class="off-col"><h3>Works with no signal</h3>
+          <ul>
+            <li>New runs, the grade sheet, check shots and the delay log</li>
+            <li>Confined space permits, the entry log and air readings</li>
+            <li>Every calculator, and the 811 and trench rules for your state</li>
+            <li>Daily reports and field tickets: filled in and signed on the phone</li>
+          </ul></div>
+        <div class="off-col"><h3>Needs signal</h3>
+          <ul>
+            <li>Signing in the first time on a phone</li>
+            <li>The AI: Ask, and reading stake photos, cut sheets and 811 tickets</li>
+            <li>Sending: the office and the foreman see a record once the phone sends it</li>
+            <li>Emails, and the office screens' totals</li>
+          </ul></div>
+      </div>
+      <p class="off-note">Until a record has sent, the only copy is on that phone. It sends by itself when signal is back. Kept only on the phone: the Stats list, Quick Run, and photos that haven't sent yet.</p>
     </div>
   </section>
 
@@ -537,7 +584,6 @@ form{display:grid;gap:18px}
             <h3 id="r-of">Office</h3>
           </div>
           <ul>
-            <li>Material takeoffs from your plan sets <span class="addon">coming soon</span></li>
             <li>A PDF of every run, with the phone's time at every point</li>
             <li>Sealed run records: a sealed original of each run PDF, so a later change to that file would show</li>
             <li>Signed daily reports with production from every job and every crew</li>
@@ -546,6 +592,17 @@ form{display:grid;gap:18px}
           </ul>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section class="next" aria-labelledby="next-title">
+    <div class="wrap">
+      <h2 id="next-title">Coming next</h2>
+      <p>Not in the app yet. We'll say here when each one is ready.</p>
+      <ul>
+        <li><b>Plan sheet reading:</b> the AI reads your plan sets so Ask can answer from them (an add-on for company plans, about $1 a sheet, charged once).</li>
+        <li><b>Material takeoffs</b> from your plan sets.</li>
+      </ul>
     </div>
   </section>
 
@@ -573,6 +630,7 @@ form{display:grid;gap:18px}
           <figcaption><b>Office: every job</b>Percent complete by item, from what the crews log.</figcaption>
         </figure>
       </div>
+      <p class="samples">See the whole thing, page by page (made-up demo data, marked SAMPLE): <a href="/samples/sample-run-report.pdf">sample run report (PDF, 8 pages)</a> and <a href="/samples/sample-daily-report.pdf">sample signed daily report (PDF, 11 pages)</a>.</p>
     </div>
   </section>
 
@@ -581,13 +639,15 @@ form{display:grid;gap:18px}
       <p class="eyebrow">Try it on a real job</p>
       <h2 id="trial-title">Free 30-day trial</h2>
       <p class="trial-lead"><strong>Your company account plus 6 people.</strong> No credit card, and no automatic payment when it's over. At the end, whoever ran it gets a one-page summary of what the crew logged (footage, delays, inspections, paperwork sent) to show the owner.</p>
-      <p class="trial-lead" style="font-size:17px">After the trial: <strong>$99 a month for your company and 5 people</strong>, $12 a month for each extra person, plus applicable tax. A pipelayer on his own: individual plan, $15 a month.</p>
+      <p class="trial-lead" style="font-size:17px">After the trial: <strong>$99 a month for your company and 5 people</strong>, $12 a month for each extra person, plus applicable tax. Keeping all 6 trial people is $99 + $12 = <strong>$111 a month</strong>, plus tax. Each person gets up to 25 AI requests a day and 150 a month (<a href="#q-ai">how AI limits work</a>).</p>
+      <p class="trial-lead" style="font-size:17px">A pipelayer on his own: <a href="#solo">individual plan</a>, $15 a month or $144 a year, with up to 15 AI requests a day and 50 a month.</p>
+      <p class="trial-lead" style="font-size:17px">Your records are your company's. Export runs, daily reports and permits any time, and for at least 60 days after you stop.</p>
       <ol class="steps">
         <li>Send the email of whoever will run it, usually the superintendent.</li>
         <li>Thomas sets up your company, usually the same day, and sends them the invite. They add their own crew right from the app.</li>
         <li>The crew installs it from the invite and starts logging runs.</li>
       </ol>
-      <a class="btn btn-primary" href="#start">Start a free trial</a>
+      <a class="btn btn-primary" href="#start">Try it with my crew</a>
     </div>
   </section>
 
@@ -600,6 +660,54 @@ form{display:grid;gap:18px}
     </div>
   </section>
 
+  <section class="solo" id="solo" aria-labelledby="solo-title" tabindex="-1">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Just you</p>
+        <h2 id="solo-title">Get it for myself</h2>
+        <p>For a pipelayer on his own, no company needed: New Run, Quick Run, the calculators, Education &amp; Reference, Stats, Jobs, Ask and stake reading. Up to 15 AI requests a day and 50 a month.</p>
+        <p><strong>$15 a month, or $144 a year.</strong> Plus applicable tax. The first 30 days are free, no card. Before they're up, the app shows the price and a Pay by Card button. Nothing is charged by itself.</p>
+        <p class="opt">On a crew? Ask your company to invite you instead: it's on their plan.</p>
+        <form id="solo-form" novalidate data-endpoint="https://rogfassochneycezecxa.supabase.co/functions/v1/individual-start">
+          <div class="row2">
+            <div class="field">
+              <label for="s-name">Your name</label>
+              <input id="s-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="es-name">
+              <div class="err" id="es-name"></div>
+            </div>
+            <div class="field">
+              <label for="s-email">Email</label>
+              <input id="s-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="es-email-hint es-email">
+              <div class="opt" id="es-email-hint">The invite comes here. Open it on your phone.</div>
+              <div class="err" id="es-email"></div>
+            </div>
+          </div>
+          <fieldset class="field pick">
+            <legend>Pay</legend>
+            <label><input type="radio" name="interval" value="month" checked> Monthly, $15</label>
+            <label><input type="radio" name="interval" value="year"> Yearly, $144</label>
+          </fieldset>
+          <div class="field check">
+            <label><input type="checkbox" name="agree" id="s-agree" aria-describedby="es-agree"><span>I agree to the <a href="https://app.pipelayersbible.com/terms.html">Terms of Use</a> and the <a href="https://app.pipelayersbible.com/privacy.html">Privacy Policy</a>.</span></label>
+            <div class="err" id="es-agree"></div>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="s-website">Leave this field empty</label>
+            <input id="s-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="form-foot">
+            <button class="btn btn-primary" type="submit" id="s-submit">Start My Plan</button>
+          </div>
+          <div class="status" id="s-status" role="alert"></div>
+        </form>
+        <div class="thanks" id="s-thanks" tabindex="-1" hidden>
+          <h3>Check your email</h3>
+          <p>We sent an invite to that address. Open it on your phone, choose a password, and the app opens. Your first 30 days are free.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="faq" aria-labelledby="faq-title">
     <div class="wrap">
       <p class="eyebrow">Straight answers</p>
@@ -608,18 +716,19 @@ form{display:grid;gap:18px}
         <details id="q-signal">
           <summary>Does it work with no signal?</summary>
           <div class="ans"><p>Yes. Runs, calculators and permits work with no signal. Records save on the phone and send when signal is back.</p>
-          <p>The AI features, signing in and anything shared with the office need signal, and until a record has sent, the only copy is on that phone.</p></div>
+          <p>The AI features, signing in and anything shared with the office need signal, and until a record has sent, the only copy is on that phone. <a href="#offline">The full list</a>.</p></div>
         </details>
         <details id="q-cost">
           <summary>What does it cost?</summary>
           <div class="ans"><p>The company plan is $99 a month for your company and 5 people, and $12 a month for each extra person, plus applicable tax. Try it free for 30 days first: your company account plus 6 people, with no credit card, and nothing is charged automatically.</p>
-          <p>A pipelayer on his own can get the individual plan: $15 a month or $144 a year.</p>
+          <p>Keeping all 6 trial people on the company plan is $99 + $12 = $111 a month, plus tax.</p>
+          <p>A pipelayer on his own can <a href="#solo">get the individual plan</a>: $15 a month or $144 a year, and the first 30 days are free.</p>
           <p>The <a href="/tools/">calculators</a> and <a href="/guides/">guides</a> on this site are free, with no account.</p></div>
         </details>
         <details id="q-phone">
           <summary>How do I get it on my phone?</summary>
-          <div class="ans"><p>It works on iPhone and Android and it isn't in the app store. <a href="#start">Ask for a trial</a> and Thomas sets up your company and emails an invite to whoever will run it. They open the link, choose a password, and add the crew from the app.</p>
-          <p>The app then shows how to put it on the home screen so it opens like any other app. On an iPhone: open it in Safari, tap <b>•••</b> and then <b>Share</b> (or <b>Share</b>, if you see it), then <b>Add to Home Screen</b>. On Android: tap Install App in Chrome. Do this the first time where there's signal.</p></div>
+          <div class="ans"><p>It works on iPhone and Android. It's a web app, so it isn't in the app store: it installs straight from the link, with nothing to download from a store and no store account. For a crew, <a href="#start">ask for a trial</a>: Thomas sets up your company and emails an invite to whoever will run it. Just you: <a href="#solo">start your own plan</a> and the invite comes by email. Open the link, choose a password, and the app opens.</p>
+          <p>Then put it on the home screen so it opens like any other app. <b>iPhone:</b> open the link in Safari, tap the <b>Share</b> button (the square with an arrow pointing up; on newer iPhones tap <b>•••</b> first), then <b>Add to Home Screen</b>. <b>Android:</b> open it in Chrome, tap the <b>⋮</b> menu, then <b>Install app</b> (or <b>Add to Home screen</b>). Do this the first time where there's signal.</p></div>
         </details>
         <details>
           <summary>Does my crew need email addresses?</summary>
@@ -629,10 +738,6 @@ form{display:grid;gap:18px}
           <summary>Who is it for?</summary>
           <div class="ans"><p>Crews that put sewer, storm drain and water pipe in the ground, and the people they report to. The pipelayer gets the grade sheet, check shots, the delay log and the permit. The foreman gets his crew's progress and a daily report that's already filled in. The superintendent, PM and office get every job, every signed report and the run records.</p>
           <p>See <a href="/grade-and-cut-sheet-app/">grade and cut sheets</a>, <a href="/daily-reports-for-underground-crews/">daily reports</a> and <a href="/confined-space-permit-app/">confined space permits</a>.</p></div>
-        </details>
-        <details>
-          <summary>Who's behind it?</summary>
-          <div class="ans"><p>A pipelayer and underground foreman built it, and he's the one who answers: call or text <a href="tel:+19094355250">(909) 435-5250</a> or email <a href="mailto:tfontaine@pipelayersbible.com">tfontaine@pipelayersbible.com</a>.</p></div>
         </details>
         <details id="q-seats">
           <summary>Bigger than 6 people?</summary>
@@ -644,7 +749,17 @@ form{display:grid;gap:18px}
         </details>
         <details id="q-ai">
           <summary>What does the AI do and how much can I use it?</summary>
-          <div class="ans"><p>The AI reads survey stake photos, cut sheets and 811 tickets into the app, and answers civil work questions in Ask. You check what it reads before you use it. Each person on a company plan gets up to 25 AI requests a day (8 of them Ask questions) and 150 a month. The company account gets 5 a day. The individual plan gets 15 a day and 50 a month. During the free trial each person gets up to 30 a day. The app tells you when a limit is reached and when it resets.</p></div>
+          <div class="ans"><p>The AI reads survey stake photos, cut sheets and 811 tickets into the app, and answers civil work questions in Ask. You check what it reads before you use it. One question to Ask, or one photo, cut sheet or ticket read, is one request.</p>
+          <table class="ai-table">
+            <thead><tr><th scope="col">Who</th><th scope="col" class="num">A day</th><th scope="col" class="num">A month</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Each person on a company plan</th><td class="num">25 <span class="opt">(8 of them Ask)</span></td><td class="num">150</td></tr>
+              <tr><th scope="row">The company account itself</th><td class="num">5</td><td class="num">30</td></tr>
+              <tr><th scope="row">Individual plan</th><td class="num">15 <span class="opt">(5 of them Ask)</span></td><td class="num">50</td></tr>
+              <tr><th scope="row">Free trial, each person</th><td class="num">30</td><td class="num">&ndash;</td></tr>
+            </tbody>
+          </table>
+          <p>A company also shares 12 a day and 60 a month for each person on its plan, so one person can use more on a busy day while the shared amount lasts. The app shows the same numbers in Settings, and tells you when a limit is reached and when it resets.</p></div>
         </details>
         <details>
           <summary>Who owns our data?</summary>
@@ -665,7 +780,7 @@ form{display:grid;gap:18px}
         </details>
         <details>
           <summary>What happens after 30 days?</summary>
-          <div class="ans"><p>Nothing is charged automatically, and there's no card on file to charge. To keep it, the company plan is $99 a month for your company and 5 people, $12 a month for each extra person. Records already sent stay in your company's account and stay readable. If you don't continue, new runs wait on each phone until the company starts a plan.</p></div>
+          <div class="ans"><p>Nothing is charged automatically, and there's no card on file to charge. To keep it, see <a href="#q-cost">what it costs</a>. Records already sent stay in your company's account and stay readable. If you don't continue, new runs wait on each phone until the company starts a plan.</p></div>
         </details>
       </div>
     </div>
@@ -675,8 +790,8 @@ form{display:grid;gap:18px}
     <div class="wrap">
       <div>
         <p class="eyebrow">Free 30-day trial</p>
-        <h2 id="start-title">Start a free trial</h2>
-        <p>Tell us who will run it. Thomas will set up your company and get back to you.</p>
+        <h2 id="start-title">Try it with my crew</h2>
+        <p>Tell us who will run it. Thomas sets up your company, usually the same day, and emails them the invite.</p>
         <noscript><p class="status fail">This form needs JavaScript. Call or text (909) 435-5250, or email tfontaine@pipelayersbible.com.</p></noscript>
         <form id="trial-form" novalidate data-endpoint="https://rogfassochneycezecxa.supabase.co/functions/v1/trial-request">
           <div class="row2">
@@ -700,6 +815,8 @@ form{display:grid;gap:18px}
                 <option value="PM">PM</option>
                 <option>Superintendent</option>
                 <option>Foreman</option>
+                <option>Pipelayer</option>
+                <option>Operator</option>
                 <option>Other</option>
               </select>
               <div class="err" id="e-role"></div>
@@ -941,5 +1058,47 @@ form{display:grid;gap:18px}
 })();
 </script>
 <script data-goatcounter="https://pipelayersbible.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+(function () { /* web_dec11: "Get it for myself": the individual plan starts from here (edge function individual-start) */
+  var form = document.getElementById('solo-form');
+  if (!form) return;
+  var opened = Date.now(), st = document.getElementById('s-status'), btn = document.getElementById('s-submit'), thanks = document.getElementById('s-thanks');
+  var EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
+  var CALL = ' Call or text Thomas at <a href="tel:+19094355250">(909) 435-5250</a> or email <a href="mailto:tfontaine@pipelayersbible.com">tfontaine@pipelayersbible.com</a>.';
+  var WHY = {
+    already: 'This email already started a plan. Open the invite email we sent, or sign in at <a href="https://app.pipelayersbible.com">app.pipelayersbible.com</a>.',
+    has_account: 'This email already has an account. Sign in at <a href="https://app.pipelayersbible.com">app.pipelayersbible.com</a>, then pick your own plan in Settings &rsaquo; Your plan.',
+    rate: 'Too many tries from this connection today. Try again tomorrow, or reach Thomas.' + CALL,
+    off: 'Starting a plan from the website isn\u2019t open yet.' + CALL,
+    server: 'Sorry, that didn\u2019t go through. Try again in a minute.' + CALL
+  };
+  function v(n) { var el = form.elements[n]; return el ? String(el.value || '').trim() : ''; }
+  function err(id, msg, el) { var e = document.getElementById(id); if (e) e.textContent = msg; if (el) { if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); } return msg ? el : null; }
+  function check() {
+    var a = err('es-name', v('name') ? '' : 'Enter your name.', form.elements.name);
+    var b = err('es-email', !v('email') ? 'Enter an email address.' : EMAIL.test(v('email')) ? '' : 'Check the email address.', form.elements.email);
+    var c = err('es-agree', form.elements.agree.checked ? '' : 'Tick the box to agree to the Terms and Privacy Policy.', form.elements.agree);
+    return a || b || c;
+  }
+  ['name', 'email', 'agree'].forEach(function (n) { var el = form.elements[n]; el.addEventListener(n === 'agree' ? 'change' : 'input', function () { if (el.getAttribute('aria-invalid')) check(); }); });
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault(); st.className = 'status'; st.innerHTML = '';
+    var bad = check(); if (bad) { bad.focus(); return; }
+    var iv = form.querySelector('input[name="interval"]:checked');
+    var body = { name: v('name'), email: v('email'), interval: iv ? iv.value : 'month', agree: true, website: form.elements.website.value, elapsed_ms: Date.now() - opened };
+    btn.disabled = true; btn.textContent = 'Starting\u2026';
+    var ctl = 'AbortController' in window ? new AbortController() : null, timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
+    fetch(form.getAttribute('data-endpoint'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j && j.ok === true, j: j || {} }; }); })
+      .then(function (res) {
+        if (res.ok) { form.hidden = true; thanks.hidden = false; thanks.focus(); return; }
+        if (res.j.error === 'invalid' && res.j.fields) { res.j.fields.forEach(function (f) { var el = form.elements[f]; err(f === 'agree' ? 'es-agree' : 'es-' + f, 'Check this.', el); }); st.className = 'status fail'; st.textContent = 'Check the marked field and send again.'; return; }
+        st.className = 'status fail'; st.innerHTML = WHY[res.j.error] || WHY.server;
+      })
+      .catch(function () { st.className = 'status fail'; st.innerHTML = 'No connection, or it took too long. Try again.' + CALL; })
+      .then(function () { clearTimeout(timer); btn.disabled = false; btn.textContent = 'Start My Plan'; });
+  });
+})();
+</script>
 </body>
 </html>
