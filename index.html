@@ -220,6 +220,8 @@ fieldset.pick legend{font-weight:700;margin-bottom:2px;padding:0;width:100%}
 .ai-table thead th{font-size:14px;color:var(--muted);font-weight:700}
 .ai-table td.num,.ai-table th.num{text-align:right;white-space:nowrap}
 .ai-table tbody th{font-weight:600}
+.ai-table caption{caption-side:top;text-align:left;font-weight:700;padding:0 6px 4px}
+@media (max-width:420px){.ai-photo{font-size:14px}.ai-photo th,.ai-photo td{padding:8px 3px}.ai-photo thead th{font-size:13px}.ai-photo td.num{white-space:nowrap}}
 @media (max-width:420px){.ai-table td .opt{display:block;white-space:normal}}
 
 /* form */
@@ -418,7 +420,7 @@ form{display:grid;gap:18px}
      "name": "What does the AI do and how much can I use it?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "The AI reads survey stake photos, cut sheets and 811 tickets into the app, and answers civil work questions in Ask. You check what it reads before you use it. AI: up to 10 questions a day and 60 a month per person. On a company plan the month total is shared by the crew: 60 for each person on the plan, so one person can use more in a busy month while the shared total lasts. A question to Ask, or a photo, cut sheet or ticket read, counts as one. The company (office) login: up to 5 a day and 30 a month. Free trial: up to 10 questions to Ask a day per person. The app shows the same numbers in Settings, and tells you when a limit is reached and when it resets."
+      "text": "The AI reads survey stake photos, cut sheets and 811 tickets into the app, and answers civil work questions in Ask. You check what it reads before you use it. AI: up to 10 questions a day and 60 a month per person. On a company plan the month total is shared by the crew: 60 for each person on the plan, so one person can use more in a busy month while the shared total lasts. The company (office) login: up to 5 a day and 30 a month. Free trial: up to 10 questions to Ask a day per person. Photo reads have their own limits and don't count toward the questions. Stake, cut sheet and ticket reads, a day / a month: individual plan 10 / 25, 3 / 6, 6 / 30; each person on a company plan 15 / 40, 3 / 10, 8 / 60; the company (office) login 5 / 10, 5 / 20, 10 / 40; free trial, each person, a day: 30, 5, 5. The app shows the same numbers in Settings, and tells you when a limit is reached and when it resets."
      }
     },
     {
@@ -640,7 +642,7 @@ form{display:grid;gap:18px}
       <p class="eyebrow">Try it on a real job</p>
       <h2 id="trial-title">Free 30-day trial</h2>
       <p class="trial-lead"><strong>Your company account plus 5 people.</strong> No credit card, and no automatic payment when it's over. At the end, whoever ran it gets a one-page summary of what the crew logged (footage, delays, inspections, paperwork sent) to show the owner.</p>
-      <p class="trial-lead" style="font-size:17px">After the trial: <strong>$99 a month for your company and the same 5 people</strong>, $12 a month for each extra person, plus applicable tax. AI: up to 10 questions a day and 60 a month per person. On a company plan the month total is shared by the crew (<a href="#q-ai">how AI limits work</a>).</p>
+      <p class="trial-lead" style="font-size:17px">After the trial: <strong>$99 a month for your company and the same 5 people</strong>, $12 a month for each extra person, plus applicable tax. AI: up to 10 questions a day and 60 a month per person. On a company plan the month total is shared by the crew. Stake, cut sheet and ticket photo reads have their own limits (<a href="#q-ai">how AI limits work</a>).</p>
       <p class="trial-lead" style="font-size:17px">The company (office) login is free and doesn't count. Everyone else with a login is a person. Example: office + 6 on the crew = $99 + $12 = $111 a month.</p>
       <p class="trial-lead" style="font-size:17px">Pay for the year: 12 months for the price of 10. $990 for the company and 5 people, $120 a year for each extra person. Start your plan before the trial ends and this price is locked for 12 months.</p>
       <p class="trial-lead" style="font-size:17px">Your records are your company's. Export runs, daily reports and permits any time, and for at least 60 days after you stop.</p>
@@ -667,7 +669,7 @@ form{display:grid;gap:18px}
       <div>
         <p class="eyebrow">Just you</p>
         <h2 id="solo-title">Get it for myself</h2>
-        <p>For a pipelayer on his own, no company needed: New Run, Quick Run, the calculators, Education &amp; Reference, Stats, Jobs, Ask and stake reading. AI: up to 10 questions a day and 60 a month.</p>
+        <p>For a pipelayer on his own, no company needed: New Run, Quick Run, the calculators, Education &amp; Reference, Stats, Jobs, Ask and stake reading. AI: up to 10 questions a day and 60 a month, plus up to 10 stake reads a day and 25 a month.</p>
         <p><strong>Not in the individual plan:</strong> Confined Space permits, Records or Report a problem. Those come with a company plan.</p>
         <p><strong>$15 a month, or $144 a year.</strong> Plus applicable tax. The first 30 days are free, no card. Before they're up, the app shows the price and a Pay by Card button. Nothing is charged by itself.</p>
         <p class="opt">On a crew? Ask your company to invite you instead: it's on their plan.</p>
@@ -753,9 +755,10 @@ form{display:grid;gap:18px}
         </details>
         <details id="q-ai">
           <summary>What does the AI do and how much can I use it?</summary>
-          <div class="ans"><p>The AI reads survey stake photos, cut sheets and 811 tickets into the app, and answers civil work questions in Ask. You check what it reads before you use it. One question to Ask, or one photo, cut sheet or ticket read, counts as one question.</p>
+          <div class="ans"><p>The AI reads survey stake photos, cut sheets and 811 tickets into the app, and answers civil work questions in Ask. You check what it reads before you use it. </p>
           <p><strong>AI: up to 10 questions a day and 60 a month per person. On a company plan the month total is shared by the crew.</strong></p>
           <table class="ai-table">
+            <caption>Questions to Ask</caption>
             <thead><tr><th scope="col">Who</th><th scope="col" class="num">A day</th><th scope="col" class="num">A month</th></tr></thead>
             <tbody>
               <tr><th scope="row">Each person (company or individual plan)</th><td class="num">10</td><td class="num">60</td></tr>
@@ -763,7 +766,19 @@ form{display:grid;gap:18px}
               <tr><th scope="row">Free trial, each person</th><td class="num">10 <span class="opt">Ask</span></td><td class="num">&ndash;</td></tr>
             </tbody>
           </table>
-          <p>On a company plan the crew shares one month total: 60 for each person on the plan. One person can use more in a busy month while the shared total lasts. The app shows the same numbers in Settings, and tells you when a limit is reached and when it resets.</p></div>
+          <p>On a company plan the crew shares one month total: 60 for each person on the plan. One person can use more in a busy month while the shared total lasts.</p>
+          <p>Photo reads (survey stakes, cut sheets and 811 tickets) have their own limits. They don't count toward the questions.</p>
+          <table class="ai-table ai-photo">
+            <caption>Photo reads, a day / a month</caption>
+            <thead><tr><th scope="col">Who</th><th scope="col" class="num">Stake</th><th scope="col" class="num">Cut sheet</th><th scope="col" class="num">Ticket</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Individual plan</th><td class="num">10 / 25</td><td class="num">3 / 6</td><td class="num">6 / 30</td></tr>
+              <tr><th scope="row">Each person on a company plan</th><td class="num">15 / 40</td><td class="num">3 / 10</td><td class="num">8 / 60</td></tr>
+              <tr><th scope="row">The company (office) login</th><td class="num">5 / 10</td><td class="num">5 / 20</td><td class="num">10 / 40</td></tr>
+              <tr><th scope="row">Free trial, each person</th><td class="num">30 / &ndash;</td><td class="num">5 / &ndash;</td><td class="num">5 / &ndash;</td></tr>
+            </tbody>
+          </table>
+          <p>The app shows the same numbers in Settings, and tells you when a limit is reached and when it resets.</p></div>
         </details>
         <details>
           <summary>Who owns our data?</summary>
