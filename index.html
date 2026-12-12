@@ -275,44 +275,57 @@ form{display:grid;gap:18px}
 @media (min-width:900px){.site-foot .wrap{grid-template-columns:1fr 1.4fr;align-items:center}.foot-more,.copy{grid-column:1/-1}}
 /* flow infographic: how the work goes up the ladder (same block inline on the home page) */
 .flow-sec{padding:8px 0 40px}
-.flow{background:var(--ink);color:var(--on-dark);border-radius:var(--r);padding:24px 16px 20px;margin:28px 0 8px;scroll-margin-top:12px}
+.flow{background:var(--ink);color:var(--on-dark);border-radius:var(--r);padding:24px 16px 20px;margin:28px 0 8px;scroll-margin-top:12px;min-width:0}
 .flow h2{color:#fff;margin-top:0}
 .flow .eyebrow{color:var(--yellow)}
-.flow-lead{max-width:40em;color:var(--on-dark)}
-.flow-steps{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:0;grid-template-columns:minmax(0,1fr)}
-.flow-node{background:var(--ink-2);border:1px solid var(--ink-3);border-top:6px solid var(--yellow);border-radius:12px;padding:14px 14px 10px;min-width:0}
-.flow-who{font-family:var(--head);font-weight:700;text-transform:uppercase;font-size:22px;line-height:1.1;color:#fff;margin:0}
-.flow-where{font-size:14px;color:var(--yellow);margin:2px 0 8px;font-weight:700}
-.flow-node ul{list-style:none;margin:0;padding:0;font-size:15px;line-height:1.35}
-.flow-node li{padding:5px 0 5px 16px;position:relative;border-top:1px solid var(--ink-3)}
-.flow-node li:first-child{border-top:0}
-.flow-node li::before{content:"";position:absolute;left:1px;top:11px;width:7px;height:7px;background:var(--yellow);transform:rotate(45deg)}
-.flow-link{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:8px;padding:10px 0 10px 8px;min-width:0}
-.flow-arrow{width:36px;height:36px;fill:none;stroke:var(--yellow);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transform:rotate(90deg)}
-.flow-link ul{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.35;color:var(--on-dark-2)}
-.flow-link li{padding:2px 0}
-.flow-back{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;padding:12px 14px;border:1px dashed #5A606C;border-radius:12px;font-size:15px;color:var(--on-dark)}
-.flow-back svg{width:28px;height:28px;flex:none;fill:none;stroke:var(--yellow);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.flow-lead{max-width:40em;color:var(--on-dark);margin:0 0 14px}
+.up{flex:none;width:22px;height:22px;border-radius:6px;background:var(--yellow);display:inline-grid;place-items:center}
+.up svg{width:14px;height:14px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.lad-key{display:flex;align-items:center;gap:10px;margin:0 0 18px;font-size:15px;color:var(--on-dark-2)}
+.lad-tabs{display:flex;gap:4px;margin:0 0 12px}
+.lad-tab{flex:1 1 0;min-width:0;min-height:44px;padding:0 4px;border:0;border-bottom:3px solid var(--ink-3);background:transparent;color:var(--on-dark-2);font:600 14px/1.1 var(--head);text-transform:uppercase;letter-spacing:.02em;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:359px){.lad-tabs{gap:2px}.lad-tab{flex:1 1 auto;font-size:13px;letter-spacing:0;padding:0 2px;text-overflow:clip}}
+.lad-tab[aria-current="true"]{color:#fff;border-bottom-color:var(--yellow)}
+.lad-step{flex:none;width:44px;height:44px;border-radius:10px;border:1px solid #3A3F4A;background:transparent;color:var(--yellow);display:grid;place-items:center;cursor:pointer}
+.lad-step svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.lad-step:disabled{color:#5A606C;cursor:default}
+.flow :focus-visible{outline-color:var(--yellow)}
+.lad{list-style:none;margin:0;padding:0;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;align-items:flex-start;border-radius:12px}
+.lad::-webkit-scrollbar{display:none}
+.rung{flex:0 0 100%;min-width:0;scroll-snap-align:start;background:var(--ink-2);border:1px solid var(--ink-3);border-top:6px solid var(--yellow);border-radius:12px;padding:16px 16px 14px;position:relative}
+.rung-who{font-family:var(--head);font-weight:700;text-transform:uppercase;font-size:22px;line-height:1.1;color:#fff;margin:0}
+.rung-where{font-size:14px;color:var(--on-dark-2);margin:2px 0 14px}
+.rung ul{list-style:none;margin:0;padding:0}
+.goes li{display:flex;gap:10px;align-items:flex-start;padding:0 0 12px}
+.goes b{display:block;color:#fff;font-size:16px;line-height:1.3}
+.goes span.to{display:block;color:var(--yellow);font-size:14px;line-height:1.35;margin-top:2px}
+.lands{margin:0 0 12px;font-size:15px;line-height:1.4;color:#fff}
+.lands b{color:var(--yellow)}
+.own{border-top:1px solid var(--ink-3);padding-top:10px}
+.own-h{margin:0 0 4px;font-size:13px;color:var(--on-dark-2)}
+.own li{font-size:15px;line-height:1.35;padding:4px 0;color:var(--on-dark)}
+.lad-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 0}
+.lad-swipe{margin:0;font-size:14px;color:var(--on-dark-2)}
+.flow-back{display:flex;gap:10px;align-items:center;margin:16px 0 0;font-size:15px;line-height:1.4;color:var(--on-dark)}
+.flow-back svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--yellow);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .flow-back b{color:#fff}
 .flow-more{margin:14px 0 0;font-weight:700}
 .flow-more a{color:var(--yellow);display:inline-block;padding:8px 0}
 .flow-more a:hover{color:#fff}
+@media (prefers-reduced-motion:no-preference){.lad{scroll-behavior:smooth}}
 @media (min-width:1000px){
-  .flow-sec{padding:8px 0 40px}
-.flow{padding:32px 28px 26px}
-  .flow-steps{grid-template-columns:minmax(0,1fr) 128px minmax(0,1fr) 128px minmax(0,1fr) 128px minmax(0,1fr);align-items:stretch}
-  .flow-link{grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;padding:0 10px;text-align:center}
-  .flow-arrow{transform:none;width:40px;height:40px}
-  .flow-link ul{font-size:13px}
-  .flow-link li{padding:4px 0;border-top:1px solid var(--ink-3)}
-  .flow-link li:first-child{border-top:0}
+  .flow{padding:36px 32px 28px}
+  .lad-tabs,.lad-foot{display:none}
+  .lad{overflow:visible;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;align-items:end}
+  /* a staircase: each rung sits a step higher than the one before */
+  .rung:nth-child(1){margin-top:72px}.rung:nth-child(2){margin-top:48px}.rung:nth-child(3){margin-top:24px}
+  .rung{align-self:start}
+  .rung+.rung::before{content:"";position:absolute;left:-42px;top:20px;width:40px;height:2px;background:var(--yellow);opacity:.7;transform:rotate(-37deg);transform-origin:right center}
 }
-/* compact version (home page) */
-.flow--compact .flow-node{padding:12px 14px}
-.flow--compact .flow-who{font-size:20px}
-.flow--compact .flow-node p.flow-sum{margin:4px 0 0;font-size:15px;line-height:1.35;color:var(--on-dark)}
-.flow--compact .flow-link{padding:6px 0 6px 8px}
-@media (min-width:1000px){.flow--compact .flow-steps{grid-template-columns:minmax(0,1fr) 112px minmax(0,1fr) 112px minmax(0,1fr) 112px minmax(0,1fr)}}
+/* compact version (home page): only what goes up */
+.flow--compact .rung{padding:14px 14px 4px}
+.flow--compact .rung-who{font-size:20px}
+.flow--compact .rung-where{margin-bottom:12px}
 </style>
 <script type="application/ld+json" id="site-ld">
 {
@@ -587,18 +600,51 @@ form{display:grid;gap:18px}
 
   <section class="flow-sec" aria-labelledby="flow-title">
     <div class="wrap">
-      <div class="flow flow--compact">
+      <div class="flow flow--compact" data-ladder>
         <p class="eyebrow">Field to office, seamlessly.</p>
         <h2 id="flow-title">How the work goes up the ladder</h2>
-        <ol class="flow-steps">
-          <li class="flow-node"><p class="flow-who">Pipelayer &amp; operator</p><p class="flow-sum">Grade from stakes and cutsheets, delays, field ticket photos, machine checks.</p></li>
-          <li class="flow-link"><svg class="flow-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6"/></svg><ul><li>Run ended &rarr; footage fills the daily</li></ul></li>
-          <li class="flow-node"><p class="flow-who">Foreman</p><p class="flow-sum">Approves run reports, signs the daily with crew hours, 811 tickets, permits.</p></li>
-          <li class="flow-link"><svg class="flow-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6"/></svg><ul><li>Daily signed &rarr; on the company Home</li></ul></li>
-          <li class="flow-node"><p class="flow-who">Super &amp; PM</p><p class="flow-sum">Every job's progress against the plan, alerts, run report review.</p></li>
-          <li class="flow-link"><svg class="flow-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6"/></svg><ul><li>Every job &rarr; Records and exports</li></ul></li>
-          <li class="flow-node"><p class="flow-who">Office &amp; owner</p><p class="flow-sum">Records, spreadsheet and PDF exports, production vs plan, Ask about your own records.</p></li>
-        </ol>
+<p class="lad-key"><span class="up" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 10l4-4 4 4"/></svg></span><span>Moves up to the next person automatically, once there's signal.</span></p>
+<div class="lad-tabs" aria-label="Pick a role">
+<button type="button" class="lad-tab" aria-controls="ladc-crew" aria-current="true">Crew</button>
+<button type="button" class="lad-tab" aria-controls="ladc-foreman" aria-current="false">Foreman</button>
+<button type="button" class="lad-tab" aria-controls="ladc-super" aria-current="false">Super/PM</button>
+<button type="button" class="lad-tab" aria-controls="ladc-office" aria-current="false">Office</button>
+</div>
+<ol class="lad" tabindex="0" aria-label="The roles, from the field to the office. Use the arrow keys to move between them.">
+<li class="rung" id="ladc-crew" aria-label="Pipelayer and operator">
+<h3 class="rung-who">Pipelayer &amp; operator</h3>
+<p class="rung-where">In the hole</p>
+<ul class="goes">
+<li><span class="up" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 10l4-4 4 4"/></svg></span><div><b>Footage and delays from the run</b><span class="to">&rarr; fill the foreman's daily</span></div></li>
+<li><span class="up" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 10l4-4 4 4"/></svg></span><div><b>Run report</b><span class="to">&rarr; goes to the foreman to approve</span></div></li>
+<li><span class="up" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 10l4-4 4 4"/></svg></span><div><b>Notes, field tickets, machine problems</b><span class="to">&rarr; land on the foreman's daily</span></div></li>
+</ul>
+</li>
+<li class="rung" id="ladc-foreman" aria-label="Foreman">
+<h3 class="rung-who">Foreman</h3>
+<p class="rung-where">On the job</p>
+<ul class="goes">
+<li><span class="up" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 10l4-4 4 4"/></svg></span><div><b>Signed daily report</b><span class="to">&rarr; shows on the company Home</span></div></li>
+<li><span class="up" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 10l4-4 4 4"/></svg></span><div><b>Delays and extra work</b><span class="to">&rarr; a push to the PM</span></div></li>
+<li><span class="up" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 10l4-4 4 4"/></svg></span><div><b>Production</b><span class="to">&rarr; % complete on the job plan</span></div></li>
+</ul>
+</li>
+<li class="rung" id="ladc-super" aria-label="Super and PM">
+<h3 class="rung-who">Super &amp; PM</h3>
+<p class="rung-where">Every job</p>
+<ul class="goes">
+<li><span class="up" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 10l4-4 4 4"/></svg></span><div><b>Every job</b><span class="to">&rarr; rolls up to one company view</span></div></li>
+<li><span class="up" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 10l4-4 4 4"/></svg></span><div><b>Signed and sealed reports</b><span class="to">&rarr; kept in Records</span></div></li>
+</ul>
+</li>
+<li class="rung" id="ladc-office" aria-label="Office and owner">
+<h3 class="rung-who">Office &amp; owner</h3>
+<p class="rung-where">The company</p>
+<p class="lands">Top of the ladder. <b>Everything from the crews lands here.</b></p>
+<ul class="own" style="border:0;padding:0 0 10px"><li>Records, exports, production vs plan</li></ul>
+</li>
+</ol>
+<div class="lad-foot"><button type="button" class="lad-step" data-lad="prev" aria-label="Previous role"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><p class="lad-swipe" aria-hidden="true">Swipe &rarr;</p><button type="button" class="lad-step" data-lad="next" aria-label="Next role"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
         <p class="flow-more"><a href="/features/#flow">How it all fits &rarr;</a></p>
       </div>
     </div>
@@ -1190,5 +1236,6 @@ form{display:grid;gap:18px}
   });
 })();
 </script>
+<script src="/js/ladder.js" defer></script>
 </body>
 </html>

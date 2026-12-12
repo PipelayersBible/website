@@ -136,81 +136,56 @@
   </ul>
 
   <!-- FLOW:start -->
-  <section class="flow" id="flow" aria-labelledby="flow-title">
+  <section class="flow" id="flow" aria-labelledby="flow-title" data-ladder>
     <p class="eyebrow">Field to office, seamlessly.</p>
     <h2 id="flow-title">How the work goes up the ladder</h2>
-    <p class="flow-lead">The crew puts it in once, on the phone. It sends when there's signal, and each step up gets it already filled in.</p>
-    <ol class="flow-steps">
-      <li class="flow-node">
-        <p class="flow-who">Pipelayer &amp; operator</p>
-        <p class="flow-where">In the hole</p>
-        <ul>
-          <li>Stake and cutsheet reads</li>
-          <li>Grade sheet, check shots, laid rows</li>
-          <li>Delays and run notes</li>
-          <li>Field ticket photos</li>
-          <li>Pre-use checks, fuel and hour meter</li>
-          <li>Notes for the foreman</li>
-        </ul>
-      </li>
-      <li class="flow-link" aria-label="What goes up to the foreman">
-        <svg class="flow-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6"/></svg>
-        <ul>
-          <li>Run ended &rarr; footage and delays fill his daily</li>
-          <li>Run report &rarr; he approves it</li>
-          <li>Notes, tickets, machine problems &rarr; on his daily</li>
-        </ul>
-      </li>
-      <li class="flow-node">
-        <p class="flow-who">Foreman</p>
-        <p class="flow-where">On the job</p>
-        <ul>
-          <li>Run reports from his crew</li>
-          <li>Daily report, filled in from the day</li>
-          <li>Crew hours and time cards</li>
-          <li>811 tickets and permits</li>
-          <li>Photos, talks, inspections</li>
-        </ul>
-      </li>
-      <li class="flow-link" aria-label="What goes up to the super and PM">
-        <svg class="flow-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6"/></svg>
-        <ul>
-          <li>Daily signed &rarr; on the company Home</li>
-          <li>Delays and extra work &rarr; PM alert</li>
-          <li>Production &rarr; % complete on the job</li>
-        </ul>
-      </li>
-      <li class="flow-node">
-        <p class="flow-who">Super &amp; PM</p>
-        <p class="flow-where">Every job</p>
-        <ul>
-          <li>Jobs, plan and schedule</li>
-          <li>Approve or send back run reports</li>
-          <li>Material, schedule and 811 alerts</li>
-          <li>Job photos and safety events</li>
-          <li>Job reports to download</li>
-        </ul>
-      </li>
-      <li class="flow-link" aria-label="What goes up to the office">
-        <svg class="flow-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6"/></svg>
-        <ul>
-          <li>Every job rolls up &rarr; one company view</li>
-          <li>Signed and sealed &rarr; Records</li>
-        </ul>
-      </li>
-      <li class="flow-node">
-        <p class="flow-who">Office &amp; owner</p>
-        <p class="flow-where">The company</p>
-        <ul>
-          <li>Records: runs, dailies, permits</li>
-          <li>Spreadsheet and PDF exports</li>
-          <li>Production and materials vs plan</li>
-          <li>Ask about your own records</li>
-          <li>Crew, roles and the plan</li>
-        </ul>
-      </li>
-    </ol>
-    <p class="flow-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H7M11 6l-6 6 6 6"/></svg><span><b>And back down:</b> the office or the foreman can send a run report back with the reason, and the pipelayer sees it on his phone.</span></p>
+    <p class="flow-lead">The crew puts it in once, on the phone. Each step up gets it already filled in.</p>
+<p class="lad-key"><span class="up" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 10l4-4 4 4"/></svg></span><span>Moves up to the next person automatically, once there's signal.</span></p>
+<div class="lad-tabs" aria-label="Pick a role">
+<button type="button" class="lad-tab" aria-controls="lad-crew" aria-current="true">Crew</button>
+<button type="button" class="lad-tab" aria-controls="lad-foreman" aria-current="false">Foreman</button>
+<button type="button" class="lad-tab" aria-controls="lad-super" aria-current="false">Super/PM</button>
+<button type="button" class="lad-tab" aria-controls="lad-office" aria-current="false">Office</button>
+</div>
+<ol class="lad" tabindex="0" aria-label="The roles, from the field to the office. Use the arrow keys to move between them.">
+<li class="rung" id="lad-crew" aria-label="Pipelayer and operator">
+<h3 class="rung-who">Pipelayer &amp; operator</h3>
+<p class="rung-where">In the hole</p>
+<ul class="goes">
+<li><span class="up" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 10l4-4 4 4"/></svg></span><div><b>Footage and delays from the run</b><span class="to">&rarr; fill the foreman's daily</span></div></li>
+<li><span class="up" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 10l4-4 4 4"/></svg></span><div><b>Run report</b><span class="to">&rarr; goes to the foreman to approve</span></div></li>
+<li><span class="up" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 10l4-4 4 4"/></svg></span><div><b>Notes, field tickets, machine problems</b><span class="to">&rarr; land on the foreman's daily</span></div></li>
+</ul>
+<div class="own"><p class="own-h">Just for this role</p><ul><li>Stake and cutsheet reads</li><li>Grade sheet, check shots, laid rows</li><li>Pre-use checks, fuel and hour meter</li><li>Calculators and Ask</li></ul></div>
+</li>
+<li class="rung" id="lad-foreman" aria-label="Foreman">
+<h3 class="rung-who">Foreman</h3>
+<p class="rung-where">On the job</p>
+<ul class="goes">
+<li><span class="up" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 10l4-4 4 4"/></svg></span><div><b>Signed daily report</b><span class="to">&rarr; shows on the company Home</span></div></li>
+<li><span class="up" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 10l4-4 4 4"/></svg></span><div><b>Delays and extra work</b><span class="to">&rarr; a push to the PM</span></div></li>
+<li><span class="up" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 10l4-4 4 4"/></svg></span><div><b>Production</b><span class="to">&rarr; % complete on the job plan</span></div></li>
+</ul>
+<div class="own"><p class="own-h">Just for this role</p><ul><li>Approve his crew's run reports</li><li>Daily report, filled in from the day</li><li>Crew hours and time cards</li><li>811 tickets and permits</li><li>Photos, talks, inspections</li></ul></div>
+</li>
+<li class="rung" id="lad-super" aria-label="Super and PM">
+<h3 class="rung-who">Super &amp; PM</h3>
+<p class="rung-where">Every job</p>
+<ul class="goes">
+<li><span class="up" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 10l4-4 4 4"/></svg></span><div><b>Every job</b><span class="to">&rarr; rolls up to one company view</span></div></li>
+<li><span class="up" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 10l4-4 4 4"/></svg></span><div><b>Signed and sealed reports</b><span class="to">&rarr; kept in Records</span></div></li>
+</ul>
+<div class="own"><p class="own-h">Just for this role</p><ul><li>Jobs, plan and schedule</li><li>Approve or send back run reports</li><li>Material and schedule alerts</li><li>Job photos and safety events</li><li>Job reports to download</li></ul></div>
+</li>
+<li class="rung" id="lad-office" aria-label="Office and owner">
+<h3 class="rung-who">Office &amp; owner</h3>
+<p class="rung-where">The company</p>
+<p class="lands">Top of the ladder. <b>Everything from the crews lands here.</b></p>
+<div class="own"><p class="own-h">Just for this role</p><ul><li>Records: runs, dailies, permits</li><li>Spreadsheet and PDF exports</li><li>Production and materials vs plan</li><li>Ask about your own records</li><li>Crew, roles and the plan</li></ul></div>
+</li>
+</ol>
+<div class="lad-foot"><button type="button" class="lad-step" data-lad="prev" aria-label="Previous role"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><p class="lad-swipe" aria-hidden="true">Swipe &rarr;</p><button type="button" class="lad-step" data-lad="next" aria-label="Next role"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+<p class="flow-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg><span><b>And back down:</b> a run report can be sent back with the reason, and the pipelayer sees it on his phone.</span></p>
   </section>
   <!-- FLOW:end -->
 
@@ -463,5 +438,6 @@
   </div>
 </footer>
 <script data-goatcounter="https://pipelayersbible.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="/js/ladder.js" defer></script>
 </body>
 </html>
