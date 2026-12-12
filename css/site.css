@@ -173,3 +173,42 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
 .nf .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .nf .btn-ghost{color:var(--ink);border-color:#9AA1AD}
 .nf .btn-ghost:hover{color:var(--ink);border-color:var(--ink)}
+
+/* flow infographic: how the work goes up the ladder (same block inline on the home page) */
+.flow{background:var(--ink);color:var(--on-dark);border-radius:var(--r);padding:24px 16px 20px;margin:28px 0 8px;scroll-margin-top:12px}
+.flow h2{color:#fff;margin-top:0}
+.flow .eyebrow{color:var(--yellow)}
+.flow-lead{max-width:40em;color:var(--on-dark)}
+.flow-steps{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:0;grid-template-columns:minmax(0,1fr)}
+.flow-node{background:var(--ink-2);border:1px solid var(--ink-3);border-top:6px solid var(--yellow);border-radius:12px;padding:14px 14px 10px;min-width:0}
+.flow-who{font-family:var(--head);font-weight:700;text-transform:uppercase;font-size:22px;line-height:1.1;color:#fff;margin:0}
+.flow-where{font-size:14px;color:var(--yellow);margin:2px 0 8px;font-weight:700}
+.flow-node ul{list-style:none;margin:0;padding:0;font-size:15px;line-height:1.35}
+.flow-node li{padding:5px 0 5px 16px;position:relative;border-top:1px solid var(--ink-3)}
+.flow-node li:first-child{border-top:0}
+.flow-node li::before{content:"";position:absolute;left:1px;top:11px;width:7px;height:7px;background:var(--yellow);transform:rotate(45deg)}
+.flow-link{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:8px;padding:10px 0 10px 8px;min-width:0}
+.flow-arrow{width:36px;height:36px;fill:none;stroke:var(--yellow);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transform:rotate(90deg)}
+.flow-link ul{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.35;color:var(--on-dark-2)}
+.flow-link li{padding:2px 0}
+.flow-back{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;padding:12px 14px;border:1px dashed #5A606C;border-radius:12px;font-size:15px;color:var(--on-dark)}
+.flow-back svg{width:28px;height:28px;flex:none;fill:none;stroke:var(--yellow);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.flow-back b{color:#fff}
+.flow-more{margin:14px 0 0;font-weight:700}
+.flow-more a{color:var(--yellow);display:inline-block;padding:8px 0}
+.flow-more a:hover{color:#fff}
+@media (min-width:1000px){
+  .flow{padding:32px 28px 26px}
+  .flow-steps{grid-template-columns:minmax(0,1fr) 128px minmax(0,1fr) 128px minmax(0,1fr) 128px minmax(0,1fr);align-items:stretch}
+  .flow-link{grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;padding:0 10px;text-align:center}
+  .flow-arrow{transform:none;width:40px;height:40px}
+  .flow-link ul{font-size:13px}
+  .flow-link li{padding:4px 0;border-top:1px solid var(--ink-3)}
+  .flow-link li:first-child{border-top:0}
+}
+/* compact version (home page) */
+.flow--compact .flow-node{padding:12px 14px}
+.flow--compact .flow-who{font-size:20px}
+.flow--compact .flow-node p.flow-sum{margin:4px 0 0;font-size:15px;line-height:1.35;color:var(--on-dark)}
+.flow--compact .flow-link{padding:6px 0 6px 8px}
+@media (min-width:1000px){.flow--compact .flow-steps{grid-template-columns:minmax(0,1fr) 112px minmax(0,1fr) 112px minmax(0,1fr) 112px minmax(0,1fr)}}
