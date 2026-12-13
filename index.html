@@ -237,7 +237,9 @@ fieldset.pick legend{font-weight:700;margin-bottom:2px;padding:0;width:100%}
 /* form */
 .signup{background:var(--card);border-top:1px solid var(--rule)}
 .signup .wrap{display:grid;gap:32px}
-@media (min-width:900px){.signup .wrap{grid-template-columns:1.3fr .7fr;gap:56px;align-items:start}}
+@media (min-width:900px){.signup .wrap{grid-template-columns:minmax(0,760px)}}
+.help-hint{margin:-8px 0 0 34px;color:var(--muted);font-size:15px}
+.help-hint[hidden]{display:none}
 form{display:grid;gap:18px}
 .row2{display:grid;gap:18px}
 @media (min-width:640px){.row2{grid-template-columns:1fr 1fr}}
@@ -263,6 +265,7 @@ form{display:grid;gap:18px}
 .thanks{background:var(--canvas);border-left:8px solid var(--yellow);border-radius:0 var(--r) var(--r) 0;padding:28px 24px}
 .thanks h3{font-size:28px;margin-bottom:.3em}
 .thanks p{font-size:19px;margin:0}
+.thanks p+p{margin-top:12px}
 .contact-card{background:var(--ink);color:var(--on-dark);border-radius:var(--r);padding:26px 22px}
 .contact-card h3{color:#fff}
 .contact-card p{color:var(--on-dark-2)}
@@ -469,7 +472,7 @@ form[hidden],.thanks[hidden]{display:none}
      "name": "Can someone help us set it up?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. Free setup help for a limited time. Ask for setup help on our home page with your name, company and email or phone. We'll reach out within 24 hours, usually the same day, and help get your company, crew and first job set up."
+      "text": "Yes. Free setup help for a limited time. When you start your free trial, tick I'd like help setting up. We'll reach out within 24 hours, usually the same day, and help get your company, crew and first job set up."
      }
     },
     {
@@ -477,7 +480,7 @@ form[hidden],.thanks[hidden]{display:none}
      "name": "How do I get it on my phone?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "It works on iPhone and Android. It's a web app, so it isn't in the app store: it installs straight from the link, with nothing to download from a store and no store account. For a crew, send the trial form: Thomas sets up your company and emails an invite to whoever will run it. They open it, choose a password, and the app opens; then they add the crew, who join from a text link. Just you: sign yourself up, no waiting on anyone. We email you a link; open it on your phone, choose a password, and the app opens. Then put it on the home screen so it opens like any other app. iPhone: open the link in Safari, tap the Share button (the square with an arrow pointing up; on newer iPhones tap ••• first), then Add to Home Screen. Android: open it in Chrome, tap the ⋮ menu, then Install app (or Add to Home screen). Do this the first time where there's signal."
+      "text": "It works on iPhone and Android. It's a web app, so it isn't in the app store: it installs straight from the link, with nothing to download from a store and no store account. For a crew, start the free trial yourself: we email you a link; open it on your phone, choose a password, and the app opens; then add the crew, who join from a text link. Just you: sign yourself up, no waiting on anyone. We email you a link; open it on your phone, choose a password, and the app opens. Then put it on the home screen so it opens like any other app. iPhone: open the link in Safari, tap the Share button (the square with an arrow pointing up; on newer iPhones tap ••• first), then Add to Home Screen. Android: open it in Chrome, tap the ⋮ menu, then Install app (or Add to Home screen). Do this the first time where there's signal."
      }
     },
     {
@@ -609,7 +612,7 @@ form[hidden],.thanks[hidden]{display:none}
       <dl>
         <div><dt>Who it's for</dt><dd>Sewer, storm drain and water crews: pipelayers, foremen, superintendents and the office.</dd></div>
         <div><dt>What it costs</dt><dd>Company: $99 a month for your company and 5 people, $12 for each extra person, or pay for the year and get 12 months for the price of 10. Just you: $15 a month. 30 days free, no card. <a href="#q-cost">More</a></dd></div>
-        <div><dt>Getting it</dt><dd>iPhone and Android, no app store. It installs from the link in your invite email. <a href="#q-phone">How</a></dd></div>
+        <div><dt>Getting it</dt><dd>iPhone and Android, no app store. It installs from the link in your email. <a href="#q-phone">How</a></dd></div>
         <div><dt>No signal</dt><dd>Runs, calculators and permits work offline and send later. <a href="#offline">What needs signal</a></dd></div>
         <div><dt>Who built it</dt><dd>A pipelayer and underground foreman. Call or text <a href="tel:+19094355250">(909) 435-5250</a>.</dd></div>
       </dl>
@@ -800,12 +803,12 @@ form[hidden],.thanks[hidden]{display:none}
       <h2 id="trial-title">Free 30-day trial</h2>
       <p class="trial-lead"><strong>Company account plus 5 people.</strong> No card, and nothing is charged until you tap Pay.</p>
       <ol class="steps">
-        <li>Send the trial form.</li>
-        <li>Thomas sets up your company, usually the same day.</li>
-        <li>Open the emailed invite, choose a password, add your crew.</li>
+        <li>Fill in the trial form.</li>
+        <li>Open the email on your phone and choose a password.</li>
+        <li>Add your crew.</li>
       </ol>
-      <a class="btn btn-primary" href="#start">Try it with my crew</a>
-      <p class="setup-help">Free setup help for a limited time. <a href="#setup-help">Ask for setup help</a>. We'll reach out within 24 hours, usually the same day.</p>
+      <a class="btn btn-primary" href="#start">Start my free trial</a>
+      <p class="setup-help">Free setup help for a limited time: tick <a href="#start">I'd like help setting up</a> on the form. We'll reach out within 24 hours, usually the same day.</p>
       <ul class="trial-bullets">
         <li>Crew joins from a text link, no email.</li>
         <li>Then $99 a month plus applicable tax. <a href="#q-cost">Prices</a></li>
@@ -894,7 +897,7 @@ form[hidden],.thanks[hidden]{display:none}
         </details>
         <details id="q-phone">
           <summary>How do I get it on my phone?</summary>
-          <div class="ans"><p>It works on iPhone and Android. It's a web app, so it isn't in the app store: it installs straight from the link, with nothing to download from a store and no store account. For a crew, <a href="#start">send the trial form</a>: Thomas sets up your company and emails an invite to whoever will run it. They open it, choose a password, and the app opens; then they add the crew, who join from a text link. Just you: <a href="#solo">sign yourself up</a>, no waiting on anyone. We email you a link; open it on your phone, choose a password, and the app opens.</p>
+          <div class="ans"><p>It works on iPhone and Android. It's a web app, so it isn't in the app store: it installs straight from the link, with nothing to download from a store and no store account. For a crew, <a href="#start">start the free trial</a> yourself: we email you a link; open it on your phone, choose a password, and the app opens; then add the crew, who join from a text link. Just you: <a href="#solo">sign yourself up</a>, no waiting on anyone. We email you a link; open it on your phone, choose a password, and the app opens.</p>
           <p>Then put it on the home screen so it opens like any other app. <b>iPhone:</b> open the link in Safari, tap the <b>Share</b> button (the square with an arrow pointing up; on newer iPhones tap <b>•••</b> first), then <b>Add to Home Screen</b>. <b>Android:</b> open it in Chrome, tap the <b>⋮</b> menu, then <b>Install app</b> (or <b>Add to Home screen</b>). Do this the first time where there's signal.</p></div>
         </details>
         <details>
@@ -926,7 +929,7 @@ form[hidden],.thanks[hidden]{display:none}
         </details>
         <details id="q-setup">
           <summary>Can someone help us set it up?</summary>
-          <div class="ans"><p>Yes. Free setup help for a limited time. <a href="#setup-help">Ask for setup help</a> with your name, company and email or phone. We'll reach out within 24 hours, usually the same day, and help get your company, crew and first job set up.</p></div>
+          <div class="ans"><p>Yes. Free setup help for a limited time. When you <a href="#start">start your free trial</a>, tick <b>I'd like help setting up</b>. We'll reach out within 24 hours, usually the same day, and help get your company, crew and first job set up.</p></div>
         </details>
         <details id="q-state">
           <summary>Does it work in my state?</summary>
@@ -988,10 +991,10 @@ form[hidden],.thanks[hidden]{display:none}
     <div class="wrap">
       <div>
         <p class="eyebrow">Free 30-day trial</p>
-        <h2 id="start-title">Try it with my crew</h2>
-        <p>Tell us who will run it. Thomas sets up your company, usually the same day, and emails them the invite. They open it on their phone, choose a password, and add the crew from the app.</p>
-        <noscript><p class="status fail">This form needs JavaScript. Call or text (909) 435-5250, or email tfontaine@pipelayersbible.com.</p></noscript>
-        <form id="trial-form" novalidate data-endpoint="https://rogfassochneycezecxa.supabase.co/functions/v1/trial-request">
+        <h2 id="start-title">Start my free trial</h2>
+        <p>Your company's trial starts right away. We email you a link: open it on your phone, choose a password, and add your crew.</p>
+        <noscript><p class="status fail">This form needs JavaScript. Email tfontaine@pipelayersbible.com and we'll set it up for you.</p></noscript>
+        <form id="trial-form" novalidate data-endpoint="https://rogfassochneycezecxa.supabase.co/functions/v1/company-start">
           <div class="row2">
             <div class="field">
               <label for="f-name">Your name</label>
@@ -1009,33 +1012,23 @@ form[hidden],.thanks[hidden]{display:none}
               <label for="f-role">Your role</label>
               <select id="f-role" name="role" required aria-describedby="e-role">
                 <option value="">Choose one</option>
-                <option>Owner</option>
-                <option value="PM">PM</option>
-                <option>Superintendent</option>
-                <option>Foreman</option>
-                <option>Pipelayer</option>
-                <option>Operator</option>
-                <option>Laborer</option>
-                <option>Other</option>
+                <option value="owner">Owner</option>
+                <option value="office">Office</option>
+                <option value="foreman">Foreman</option>
               </select>
               <div class="err" id="e-role"></div>
             </div>
             <div class="field">
               <label for="f-email">Email</label>
               <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="e-email-hint e-email">
-              <div class="opt" id="e-email-hint">Whoever will run the trial, usually the superintendent.</div>
+              <div class="opt" id="e-email-hint">Your sign-in for the company account.</div>
               <div class="err" id="e-email"></div>
             </div>
           </div>
           <div class="row2">
             <div class="field">
-              <label for="f-phone">Phone <span class="opt">(optional)</span></label>
-              <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" aria-describedby="e-phone">
-              <div class="err" id="e-phone"></div>
-            </div>
-            <div class="field">
-              <label for="f-state">State you work in <span class="opt">(optional)</span></label>
-              <select id="f-state" name="state" autocomplete="address-level1" aria-describedby="e-state">
+              <label for="f-state">State you work in</label>
+              <select id="f-state" name="state" autocomplete="address-level1" required aria-describedby="e-state">
                 <option value="">Choose one</option>
                 <option>Alabama</option>
                 <option>Alaska</option>
@@ -1095,6 +1088,11 @@ form[hidden],.thanks[hidden]{display:none}
           </div>
           <div class="row2">
             <div class="field">
+              <label for="f-phone">Phone <span class="opt">(optional)</span></label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" aria-describedby="e-phone">
+              <div class="err" id="e-phone"></div>
+            </div>
+            <div class="field">
               <label for="f-crew">Crew size <span class="opt">(optional)</span></label>
               <select id="f-crew" name="crew_size">
                 <option value="">Choose one</option>
@@ -1105,77 +1103,26 @@ form[hidden],.thanks[hidden]{display:none}
               </select>
             </div>
           </div>
-          <div class="field">
-            <label for="f-msg">Anything we should know? <span class="opt">(optional)</span></label>
-            <textarea id="f-msg" name="message" maxlength="2000" rows="4" aria-describedby="e-msg"></textarea>
-            <div class="err" id="e-msg"></div>
+          <div class="field check">
+            <label><input type="checkbox" name="help" id="f-help" aria-describedby="f-help-hint"><span><b>I'd like help setting up</b> — we'll reach out within 24 hours, usually the same day. Free for a limited time.</span></label>
           </div>
+          <p class="help-hint" id="f-help-hint" hidden>We'll call the phone number if you give one, or email you.</p>
           <div class="hp" aria-hidden="true">
             <label for="f-website">Leave this field empty</label>
             <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
           </div>
           <div class="form-foot">
-            <button class="btn btn-primary" type="submit" id="f-submit">Send trial request</button>
-            <small>We use this only to set up your trial and contact you about it.</small>
+            <button class="btn btn-primary" type="submit" id="f-submit">Start my free trial</button>
+            <small>No card. We use this only for your trial and to contact you about it.</small>
           </div>
           <div class="status" id="f-status" role="alert"></div>
         </form>
         <div class="thanks" id="f-thanks" tabindex="-1" hidden>
-          <h3>Request sent</h3>
-          <p>Thanks. Thomas will reach out, usually the same day.</p>
+          <h3 id="f-thanks-h">Check your email</h3>
+          <p id="f-thanks-p">Your free trial is ready. Open the email on your phone and choose a password. Then add your crew.</p>
+          <p id="f-thanks-help" hidden>You asked for setup help: we'll reach out within 24 hours, usually the same day.</p>
         </div>
       </div>
-      <aside class="contact-card dark" id="setup-help" aria-labelledby="help-title" tabindex="-1">
-        <h3 id="help-title">Free setup help for a limited time</h3>
-        <p>Leave your name and how to reach you. We'll reach out within 24 hours, usually the same day.</p>
-        <form id="help-form" novalidate data-endpoint="https://rogfassochneycezecxa.supabase.co/functions/v1/trial-request">
-          <div class="field">
-            <label for="h-name">Your name</label>
-            <input id="h-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="h-e-name">
-            <div class="err" id="h-e-name"></div>
-          </div>
-          <div class="field">
-            <label for="h-company">Company</label>
-            <input id="h-company" name="company" type="text" autocomplete="organization" maxlength="120" required aria-describedby="h-e-company">
-            <div class="err" id="h-e-company"></div>
-          </div>
-          <div class="field">
-            <label for="h-role">Your role</label>
-            <select id="h-role" name="role" required aria-describedby="h-e-role">
-                <option value="">Choose one</option>
-                <option>Owner</option>
-                <option value="PM">PM</option>
-                <option>Superintendent</option>
-                <option>Foreman</option>
-                <option>Pipelayer</option>
-                <option>Operator</option>
-                <option>Laborer</option>
-                <option>Other</option>
-            </select>
-            <div class="err" id="h-e-role"></div>
-          </div>
-          <div class="field">
-            <label for="h-email">Email</label>
-            <input id="h-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="h-e-email">
-            <div class="err" id="h-e-email"></div>
-          </div>
-          <div class="field">
-            <label for="h-phone">Phone <span class="opt">(optional, if you'd rather get a call)</span></label>
-            <input id="h-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" aria-describedby="h-e-phone">
-            <div class="err" id="h-e-phone"></div>
-          </div>
-          <div class="hp" aria-hidden="true">
-            <label for="h-website">Leave this field empty</label>
-            <input id="h-website" name="website" type="text" tabindex="-1" autocomplete="off">
-          </div>
-          <button class="btn btn-primary" type="submit" id="h-submit">Ask for setup help</button>
-          <div class="status" id="h-status" role="alert"></div>
-        </form>
-        <div class="thanks" id="h-thanks" tabindex="-1" hidden>
-          <h3>Got it</h3>
-          <p>We'll reach out within 24 hours, usually the same day.</p>
-        </div>
-      </aside>
     </div>
   </section>
 </main>
@@ -1222,84 +1169,89 @@ form[hidden],.thanks[hidden]{display:none}
 </script>
 <script>
 (function () {
-  // the trial form and the setup-help form both send to the trial-request edge function (same honeypot, fill-time and
-  // rate-limit guards). The setup-help form marks its message so Thomas sees it is a setup-help ask.
+  // self_trial: the ONE trial form. It posts to the company-start edge function, which starts the company's 30-day trial
+  // and emails a set-password link (same honeypot, fill-time and rate-limit guards as before). "I'd like help setting up" tells
+  // Thomas to reach out within 24 hours. If self sign-up is switched off, the server answers mode 'request' (Thomas sets it up).
   var EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
   var PHONE = /^[0-9+().\-\s xextEXT]{7,40}$/;
-  var CHECK = 'Check the marked field and send again.';
   var MAIL = '<a href="mailto:tfontaine@pipelayersbible.com">tfontaine@pipelayersbible.com</a>';
-  function wire(o) {
-    var form = document.getElementById(o.form);
-    if (!form) return;
-    var opened = Date.now();
-    var statusEl = document.getElementById(o.status), btn = document.getElementById(o.btn), thanks = document.getElementById(o.thanks);
-    var checks = [
-      ['name', function (v) { return v ? '' : 'Enter your name.'; }],
-      ['company', function (v) { return v ? '' : 'Enter your company.'; }],
-      ['role', function (v) { return v ? '' : 'Choose your role.'; }],
-      ['email', function (v) { return !v ? 'Enter an email address.' : EMAIL.test(v) ? '' : 'Check the email address.'; }],
-      ['phone', function (v) { return !v || PHONE.test(v) ? '' : 'Check the phone number, or leave it empty.'; }],
-      ['message', function (v) { return v.length <= 2000 ? '' : 'Keep the message under 2,000 characters.'; }]
-    ].filter(function (c) { return !!form.elements[c[0]]; });
-    function val(n) { var el = form.elements[n]; return el ? String(el.value || '').trim() : ''; }
-    function setErr(n, msg) {
-      var el = form.elements[n], e = document.getElementById(o.err(n));
-      if (e) e.textContent = msg;
-      if (el) { if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); }
-    }
-    function validate() {
-      var first = null;
-      checks.forEach(function (c) { var m = c[1](val(c[0])); setErr(c[0], m); if (m && !first) first = form.elements[c[0]]; });
-      return first;
-    }
-    checks.forEach(function (c) {
-      var el = form.elements[c[0]];
-      // re-check a flagged field as it is corrected (on input, not on blur: clearing the message on blur would move the
-      // Send button out from under a finger that is tapping it)
-      var recheck = function () { if (el.getAttribute('aria-invalid') && !c[1](val(c[0]))) setErr(c[0], ''); };
-      el.addEventListener('input', recheck); el.addEventListener('change', recheck);
-    });
-    form.addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      statusEl.className = 'status'; statusEl.innerHTML = '';
-      var bad = validate();
-      if (bad) { bad.focus(); return; }
-      var body = {
-        name: val('name'), company: val('company'), role: val('role'), email: val('email'),
-        phone: val('phone'), crew_size: val('crew_size'), state: val('state'), message: o.message ? o.message(val('message')) : val('message'),
-        website: form.elements.website.value, elapsed_ms: Date.now() - opened
-      };
-      btn.disabled = true; btn.textContent = 'Sending…';
-      var ctl = 'AbortController' in window ? new AbortController() : null;
-      var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
-      fetch(form.getAttribute('data-endpoint'), {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined
-      }).then(function (r) {
-        return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j && j.ok === true, j: j }; });
-      }).then(function (res) {
-        if (res.ok) { form.hidden = true; thanks.hidden = false; thanks.focus(); return; }
-        if (res.j && res.j.error === 'invalid' && res.j.fields && res.j.fields.length) {
-          var firstBad = null;
-          res.j.fields.forEach(function (f) { setErr(f, 'Check this field.'); if (!firstBad && form.elements[f]) firstBad = form.elements[f]; });
-          var e = new Error('fields'); e.fields = true; e.first = firstBad; throw e;
-        }
-        throw new Error('failed');
-      }).catch(function (e) {
-        statusEl.className = 'status fail';
-        if (e && e.fields) { statusEl.textContent = CHECK; if (e.first) e.first.focus(); }
-        else statusEl.innerHTML = o.fail;
-      }).then(function () {
-        clearTimeout(timer); btn.disabled = false; btn.textContent = o.label;
-      });
-    });
+  var APP = '<a href="https://app.pipelayersbible.com">app.pipelayersbible.com</a>';
+  var WHY = {
+    has_account: 'You already have an account: log in at ' + APP + '.',
+    already: 'This email already started a free trial. Open the email we sent and choose a password, or log in at ' + APP + '.',
+    rate: 'Too many tries from this connection today. Try again tomorrow, or email ' + MAIL + '.',
+    server: 'Sorry, that didn’t go through. Try again in a minute, or email ' + MAIL + '.',
+    net: 'No connection, or it took too long. Try again, or email ' + MAIL + '.'
+  };
+  var form = document.getElementById('trial-form');
+  if (!form) return;
+  var opened = Date.now();
+  var statusEl = document.getElementById('f-status'), btn = document.getElementById('f-submit'), thanks = document.getElementById('f-thanks');
+  var help = form.elements.help, hint = document.getElementById('f-help-hint');
+  var checks = [
+    ['name', function (v) { return v ? '' : 'Enter your name.'; }],
+    ['company', function (v) { return v ? '' : 'Enter your company.'; }],
+    ['role', function (v) { return v ? '' : 'Choose your role.'; }],
+    ['email', function (v) { return !v ? 'Enter an email address.' : EMAIL.test(v) ? '' : 'Check the email address.'; }],
+    ['state', function (v) { return v ? '' : 'Choose your state.'; }],
+    ['phone', function (v) { return !v || PHONE.test(v) ? '' : 'Check the phone number, or leave it empty.'; }]
+  ];
+  function val(n) { var el = form.elements[n]; return el ? String(el.value || '').trim() : ''; }
+  function setErr(n, msg) {
+    var el = form.elements[n], e = document.getElementById('e-' + (n === 'crew_size' ? 'crew' : n));
+    if (e) e.textContent = msg;
+    if (el) { if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); }
   }
-  wire({ form: 'trial-form', status: 'f-status', btn: 'f-submit', thanks: 'f-thanks', label: 'Send trial request',
-    err: function (n) { return 'e-' + (n === 'message' ? 'msg' : n === 'crew_size' ? 'crew' : n); },
-    fail: 'Sorry, that didn’t go through. Call or text Thomas at <a href="tel:+19094355250">(909) 435-5250</a> or email ' + MAIL + '.' });
-  wire({ form: 'help-form', status: 'h-status', btn: 'h-submit', thanks: 'h-thanks', label: 'Ask for setup help',
-    err: function (n) { return 'h-e-' + n; },
-    message: function () { return 'SETUP HELP REQUEST (free setup help form on the website). Reach out within 24 hours.'; },
-    fail: 'Sorry, that didn’t go through. Try again in a minute, or email ' + MAIL + '.' });
+  function validate() {
+    var first = null;
+    checks.forEach(function (c) { var m = c[1](val(c[0])); setErr(c[0], m); if (m && !first) first = form.elements[c[0]]; });
+    return first;
+  }
+  checks.forEach(function (c) {
+    var el = form.elements[c[0]];
+    // re-check a flagged field as it is corrected (on input, not on blur: clearing the message on blur would move the
+    // Start button out from under a finger that is tapping it)
+    var recheck = function () { if (el.getAttribute('aria-invalid') && !c[1](val(c[0]))) setErr(c[0], ''); };
+    el.addEventListener('input', recheck); el.addEventListener('change', recheck);
+  });
+  help.addEventListener('change', function () { hint.hidden = !help.checked; });
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    statusEl.className = 'status'; statusEl.innerHTML = '';
+    var bad = validate();
+    if (bad) { bad.focus(); return; }
+    var body = {
+      name: val('name'), company: val('company'), email: val('email'), role: val('role'), state: val('state'),
+      phone: val('phone'), crew_size: val('crew_size'), help: !!help.checked,
+      website: form.elements.website.value, elapsed_ms: Date.now() - opened
+    };
+    btn.disabled = true; btn.textContent = 'Starting…';
+    var ctl = 'AbortController' in window ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
+    fetch(form.getAttribute('data-endpoint'), {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j && j.ok === true, j: j || {} }; });
+    }).then(function (res) {
+      if (res.ok) {
+        if (res.j.mode === 'request') {
+          document.getElementById('f-thanks-h').textContent = 'Request sent';
+          document.getElementById('f-thanks-p').textContent = 'Thomas will set up your company, usually the same day, and email you a link to choose your password.';
+        } else document.getElementById('f-thanks-help').hidden = !body.help;
+        form.hidden = true; thanks.hidden = false; thanks.focus(); return;
+      }
+      if (res.j.error === 'invalid' && res.j.fields && res.j.fields.length) {
+        var firstBad = null;
+        res.j.fields.forEach(function (f) { setErr(f, 'Check this field.'); if (!firstBad && form.elements[f]) firstBad = form.elements[f]; });
+        statusEl.className = 'status fail'; statusEl.textContent = 'Check the marked field and send again.'; if (firstBad) firstBad.focus(); return;
+      }
+      statusEl.className = 'status fail'; statusEl.innerHTML = WHY[res.j.error] || WHY.server;
+    }).catch(function () {
+      statusEl.className = 'status fail'; statusEl.innerHTML = WHY.net;
+    }).then(function () {
+      clearTimeout(timer); btn.disabled = false; btn.textContent = 'Start my free trial';
+    });
+  });
 })();
 </script>
 <script data-goatcounter="https://pipelayersbible.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
