@@ -149,7 +149,7 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
 .cta-band{background:var(--ink);color:var(--on-dark);padding:44px 0}
 .cta-band h2{color:#fff;margin-top:0}
 .cta-band p{max-width:38em}
-.cta-band .btns{display:flex;flex-direction:column;gap:12px;max-width:420px}
+.cta-band .btns{display:flex;flex-direction:column;gap:12px;max-width:420px;flex-wrap:wrap}
 @media (min-width:520px){.cta-band .btns{flex-direction:row;max-width:none}}
 .cta-share{margin:20px 0 0;color:var(--on-dark-2);font-size:16px}
 .cta-share a{color:var(--yellow);font-weight:700;display:inline-block;padding:8px 0}

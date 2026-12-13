@@ -176,6 +176,9 @@ section{padding:56px 0}
 .setup-help{margin:14px 0 0;font-size:17px;font-weight:600}
 .setup-help a{color:inherit;text-decoration:underline;white-space:nowrap}
 .trial .setup-help{color:var(--on-dark)}
+.trial-bullets{margin:18px 0 0;padding-left:1.2em;color:var(--on-dark-2);max-width:38em}
+.trial-bullets li{padding:3px 0}
+.trial-bullets a{color:var(--yellow);font-weight:700}
 .addons-list{margin:6px 0 10px;padding-left:1.2em}
 .addons-list li{margin:4px 0}
 .steps{list-style:none;margin:32px 0 32px;padding:0;display:grid;gap:14px;counter-reset:s}
@@ -265,9 +268,16 @@ form{display:grid;gap:18px}
 .contact-card p{color:var(--on-dark-2)}
 .contact-card .big{font-family:var(--head);font-size:30px;font-weight:600;color:#fff;margin:4px 0 16px;letter-spacing:.02em}
 .contact-card .big a{color:#fff;text-decoration:none}
-.contact-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
 .contact-card .mail{color:var(--yellow);word-break:break-all;font-weight:700}
 .contact-card .mail:hover{color:#fff}
+.contact-card form{gap:14px;margin-top:8px}
+.contact-card .field label{color:#fff}
+.contact-card .opt{color:var(--on-dark-2)}
+.contact-card .err{color:#FFB4AB}
+.contact-card .thanks{color:var(--text);margin-top:8px}
+.contact-card .thanks h3{color:var(--ink)}
+.contact-card .thanks p{color:var(--text)}
+form[hidden],.thanks[hidden]{display:none}
 
 /* footer */
 .site-foot{background:var(--ink);color:var(--on-dark-2);padding:40px 0 32px;font-size:15px}
@@ -440,10 +450,18 @@ form{display:grid;gap:18px}
     },
     {
      "@type": "Question",
-     "name": "Can we get more AI or more storage? (add-ons)",
+     "name": "Can we get more AI? (AI add-ons)",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes, on a paid plan. Each AI add-on adds one more full set of your plan's AI allowance (questions and photo reads, day and month); they add up. AI Boost: just you, 1 day $5 or 30 days $9; company, $5 a person for 30 days. Boost packs (company): 5 for $20 or 10 for $35, anyone in the company can use one at an AI limit for 1 day. AI Plus (company): one more full set of each person's AI allowance every month, $4 a person a month or $40 a year. Extra storage: +25 GB for $5 a month or $50 a year. All plus applicable tax."
+      "text": "Yes, on a paid plan. Each AI add-on adds one more full set of your plan's AI allowance (questions and photo reads, day and month); they add up. AI Boost: just you, 1 day $5 or 30 days $9; company, $5 a person for 30 days. Boost packs (company): 5 for $20 or 10 for $35, anyone in the company can use one at an AI limit for 1 day. AI Plus (company): one more full set of each person's AI allowance every month, $4 a person a month or $40 a year. All plus applicable tax. The owner and office buy add-ons in the app under Settings, Account, Add-ons."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can we get more storage?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, on a paid plan. Extra storage (photos and documents): +25 GB for $5 a month or $50 a year, plus applicable tax. Add it in the app under Settings, Account, Add-ons."
      }
     },
     {
@@ -451,7 +469,7 @@ form{display:grid;gap:18px}
      "name": "Can someone help us set it up?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. Free setup help for a limited time: text Thomas at (909) 435-5250."
+      "text": "Yes. Free setup help for a limited time. Ask for setup help on our home page with your name, company and email or phone. We'll reach out within 24 hours, usually the same day, and help get your company, crew and first job set up."
      }
     },
     {
@@ -459,7 +477,7 @@ form{display:grid;gap:18px}
      "name": "How do I get it on my phone?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "It works on iPhone and Android. It's a web app, so it isn't in the app store: it installs straight from the link, with nothing to download from a store and no store account. For a crew, ask for a trial: Thomas sets up your company and emails an invite to whoever will run it. Just you: start your own plan and the invite comes by email. Open the link, choose a password, and the app opens. Then put it on the home screen so it opens like any other app. iPhone: open the link in Safari, tap the Share button (the square with an arrow pointing up; on newer iPhones tap ••• first), then Add to Home Screen. Android: open it in Chrome, tap the ⋮ menu, then Install app (or Add to Home screen). Do this the first time where there's signal."
+      "text": "It works on iPhone and Android. It's a web app, so it isn't in the app store: it installs straight from the link, with nothing to download from a store and no store account. For a crew, send the trial form: Thomas sets up your company and emails an invite to whoever will run it. They open it, choose a password, and the app opens; then they add the crew, who join from a text link. Just you: sign yourself up, no waiting on anyone. We email you a link; open it on your phone, choose a password, and the app opens. Then put it on the home screen so it opens like any other app. iPhone: open the link in Safari, tap the Share button (the square with an arrow pointing up; on newer iPhones tap ••• first), then Add to Home Screen. Android: open it in Chrome, tap the ⋮ menu, then Install app (or Add to Home screen). Do this the first time where there's signal."
      }
     },
     {
@@ -778,21 +796,21 @@ form{display:grid;gap:18px}
 
   <section class="trial dark" id="trial" aria-labelledby="trial-title">
     <div class="wrap">
-      <p class="eyebrow">Try it on a real job</p>
+      <p class="eyebrow">On a real job</p>
       <h2 id="trial-title">Free 30-day trial</h2>
-      <p class="trial-lead"><strong>Your company account plus 5 people.</strong> No credit card, and no automatic payment when it's over. At the end, whoever ran it gets a one-page summary of what the crew logged (footage, delays, inspections, paperwork sent) to show the owner.</p>
-      <p class="trial-lead" style="font-size:17px">After the trial: <strong>$99 a month for your company and the same 5 people</strong>, $12 a month for each extra person, plus applicable tax. AI: up to 10 questions a day and 60 a month per person. On a company plan the month total is shared by the crew. Stake, cutsheet and ticket photo reads have their own limits (<a href="#q-ai">how AI limits work</a>).</p>
-      <p class="trial-lead" style="font-size:17px">The company (office) login is free and doesn't count. Everyone else with a login is a person. Example: office + 6 on the crew = $99 + $12 = $111 a month.</p>
-      <p class="trial-lead" style="font-size:17px">Pay for the year: 12 months for the price of 10. $990 for the company and 5 people, $120 a year for each extra person. Start your plan before the trial ends and this price is locked for 12 months.</p>
-      <p class="trial-lead" style="font-size:17px">Need more AI or more storage on a plan? <a href="#q-addons" style="color:inherit">Add-ons</a>: AI Plus, AI Boost, Boost packs and extra storage.</p>
-      <p class="trial-lead" style="font-size:17px">Your records are your company's. Export runs, daily reports and permits any time, and for at least 60 days after you stop.</p>
+      <p class="trial-lead"><strong>Company account plus 5 people.</strong> No card, and nothing is charged until you tap Pay.</p>
       <ol class="steps">
-        <li>Send the email of whoever will run it, usually the superintendent.</li>
-        <li>Thomas sets up your company, usually the same day, and sends them the invite. They add their own crew right from the app.</li>
-        <li>The crew installs it from the invite and starts logging runs.</li>
+        <li>Send the trial form.</li>
+        <li>Thomas sets up your company, usually the same day.</li>
+        <li>Open the emailed invite, choose a password, add your crew.</li>
       </ol>
       <a class="btn btn-primary" href="#start">Try it with my crew</a>
-      <p class="setup-help" id="setup-help">Free setup help for a limited time &mdash; text Thomas <a href="sms:+19094355250">(909) 435-5250</a></p>
+      <p class="setup-help">Free setup help for a limited time. <a href="#setup-help">Ask for setup help</a>. We'll reach out within 24 hours, usually the same day.</p>
+      <ul class="trial-bullets">
+        <li>Crew joins from a text link, no email.</li>
+        <li>Then $99 a month plus applicable tax. <a href="#q-cost">Prices</a></li>
+        <li>Just you? <a href="#solo">Get it for myself</a></li>
+      </ul>
     </div>
   </section>
 
@@ -813,7 +831,8 @@ form{display:grid;gap:18px}
         <p>For a pipelayer on his own, no company needed: New Run, Quick Run, the calculators, Education &amp; Reference, Stats, Jobs, Ask and stake reading. AI: up to 10 questions a day and 60 a month, plus up to 10 stake reads a day and 25 a month.</p>
         <p><strong>Not in the individual plan:</strong> Confined Space permits, field tickets, Records or Report a problem. Those come with a company plan.</p>
         <p><strong>$15 a month, or $144 a year.</strong> Plus applicable tax. The first 30 days are free and charge nothing, no card. Before they're up, the app shows the price and a Pay by Card button; paying starts only when you tap it. After that your card is charged each month (or year) until you cancel. Cancel any time from Manage subscription; it stays on until the end of what you paid for.</p>
-        <p>Add-ons on a paid plan: <strong>AI Boost</strong> adds one more full set of your plan's AI allowance, for 1 day ($5) or 30 days ($9). <strong>Extra storage</strong>: +25 GB for $5 a month or $50 a year. Plus applicable tax. <a href="#q-addons">More on add-ons</a>.</p>
+        <p>Add-ons on a paid plan: <strong>AI Boost</strong> adds one more full set of your plan's AI allowance, for 1 day ($5) or 30 days ($9). <strong>Extra storage</strong>: +25 GB for $5 a month or $50 a year. Plus applicable tax. More on <a href="#q-addons">AI add-ons</a> and <a href="#q-storage">storage</a>.</p>
+        <p><strong>Sign yourself up:</strong> fill this in, open the email we send on your phone, choose a password, and the app opens. No waiting on anyone.</p>
         <p class="opt">On a crew? Ask your company to invite you instead: it's on their plan.</p>
         <form id="solo-form" novalidate data-endpoint="https://rogfassochneycezecxa.supabase.co/functions/v1/individual-start">
           <div class="row2">
@@ -825,7 +844,7 @@ form{display:grid;gap:18px}
             <div class="field">
               <label for="s-email">Email</label>
               <input id="s-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="es-email-hint es-email">
-              <div class="opt" id="es-email-hint">The invite comes here. Open it on your phone.</div>
+              <div class="opt" id="es-email-hint">Your sign-up link comes here. Open it on your phone.</div>
               <div class="err" id="es-email"></div>
             </div>
           </div>
@@ -849,7 +868,7 @@ form{display:grid;gap:18px}
         </form>
         <div class="thanks" id="s-thanks" tabindex="-1" hidden>
           <h3>Check your email</h3>
-          <p>We sent an invite to that address. Open it on your phone, choose a password, and the app opens. Your first 30 days are free.</p>
+          <p>We sent a link to that address. Open it on your phone, choose a password, and the app opens. Your first 30 days are free.</p>
         </div>
       </div>
     </div>
@@ -875,7 +894,7 @@ form{display:grid;gap:18px}
         </details>
         <details id="q-phone">
           <summary>How do I get it on my phone?</summary>
-          <div class="ans"><p>It works on iPhone and Android. It's a web app, so it isn't in the app store: it installs straight from the link, with nothing to download from a store and no store account. For a crew, <a href="#start">ask for a trial</a>: Thomas sets up your company and emails an invite to whoever will run it. Just you: <a href="#solo">start your own plan</a> and the invite comes by email. Open the link, choose a password, and the app opens.</p>
+          <div class="ans"><p>It works on iPhone and Android. It's a web app, so it isn't in the app store: it installs straight from the link, with nothing to download from a store and no store account. For a crew, <a href="#start">send the trial form</a>: Thomas sets up your company and emails an invite to whoever will run it. They open it, choose a password, and the app opens; then they add the crew, who join from a text link. Just you: <a href="#solo">sign yourself up</a>, no waiting on anyone. We email you a link; open it on your phone, choose a password, and the app opens.</p>
           <p>Then put it on the home screen so it opens like any other app. <b>iPhone:</b> open the link in Safari, tap the <b>Share</b> button (the square with an arrow pointing up; on newer iPhones tap <b>•••</b> first), then <b>Add to Home Screen</b>. <b>Android:</b> open it in Chrome, tap the <b>⋮</b> menu, then <b>Install app</b> (or <b>Add to Home screen</b>). Do this the first time where there's signal.</p></div>
         </details>
         <details>
@@ -892,19 +911,22 @@ form{display:grid;gap:18px}
           <div class="ans"><p>The free trial covers your company account plus 5 people. If more of your crew should try it, call or text Thomas at <a href="tel:+19094355250">(909) 435-5250</a> about more seats. On a plan, every person past the first 5 is $12 a month.</p></div>
         </details>
         <details id="q-addons">
-          <summary>Can we get more AI or more storage? (add-ons)</summary>
+          <summary>Can we get more AI? (AI add-ons)</summary>
           <div class="ans"><p>Yes, on a paid plan. Each AI add-on adds one more full set of your plan's AI allowance (questions and photo reads, day and month). They add up if you have more than one. All prices are plus applicable tax.</p>
           <ul class="addons-list">
             <li><strong>AI Boost</strong> adds one more full set of your plan's AI allowance. Just you: 1 day $5, or 30 days $9, from when you buy. Company: $5 a person for 30 days (the owner or office picks who).</li>
             <li><strong>Boost packs</strong> (company): 5 for $20 or 10 for $35. Anyone in the company can use one when they hit an AI limit: one more full set of their AI allowance for 1 day.</li>
             <li><strong>AI Plus</strong> (company): one more full set of each person's AI allowance every month. $4 a person a month, or $40 a year. Add it when you start your plan or any time after.</li>
-            <li><strong>Extra storage</strong> (photos and documents): +25 GB for $5 a month or $50 a year.</li>
           </ul>
           <p>The owner and office buy add-ons in the app under Settings, Account, Add-ons. Monthly add-ons ride on the plan's bill; taking one off takes effect at the end of what you paid for.</p></div>
         </details>
+        <details id="q-storage">
+          <summary>Can we get more storage?</summary>
+          <div class="ans"><p>Yes, on a paid plan. <strong>Extra storage</strong> (photos and documents): +25 GB for $5 a month or $50 a year, plus applicable tax. Add it in the app under Settings, Account, Add-ons. It rides on the plan's bill; taking it off takes effect at the end of what you paid for.</p></div>
+        </details>
         <details id="q-setup">
           <summary>Can someone help us set it up?</summary>
-          <div class="ans"><p>Yes. Free setup help for a limited time &mdash; text Thomas at <a href="sms:+19094355250">(909) 435-5250</a>. He'll help get your company, crew and first job set up.</p></div>
+          <div class="ans"><p>Yes. Free setup help for a limited time. <a href="#setup-help">Ask for setup help</a> with your name, company and email or phone. We'll reach out within 24 hours, usually the same day, and help get your company, crew and first job set up.</p></div>
         </details>
         <details id="q-state">
           <summary>Does it work in my state?</summary>
@@ -967,7 +989,7 @@ form{display:grid;gap:18px}
       <div>
         <p class="eyebrow">Free 30-day trial</p>
         <h2 id="start-title">Try it with my crew</h2>
-        <p>Tell us who will run it. Thomas sets up your company, usually the same day, and emails them the invite.</p>
+        <p>Tell us who will run it. Thomas sets up your company, usually the same day, and emails them the invite. They open it on their phone, choose a password, and add the crew from the app.</p>
         <noscript><p class="status fail">This form needs JavaScript. Call or text (909) 435-5250, or email tfontaine@pipelayersbible.com.</p></noscript>
         <form id="trial-form" novalidate data-endpoint="https://rogfassochneycezecxa.supabase.co/functions/v1/trial-request">
           <div class="row2">
@@ -1103,18 +1125,56 @@ form{display:grid;gap:18px}
           <p>Thanks. Thomas will reach out, usually the same day.</p>
         </div>
       </div>
-      <aside class="contact-card dark" aria-labelledby="call-title">
-        <h3 id="call-title">Prefer to call or text?</h3>
-        <p class="big"><a href="tel:+19094355250">(909) 435-5250</a></p>
-        <p>Free setup help for a limited time &mdash; text Thomas.</p>
-        <div class="contact-btns">
-          <a class="btn btn-primary" href="tel:+19094355250">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call</a>
-          <a class="btn btn-ghost" href="sms:+19094355250">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Text</a>
+      <aside class="contact-card dark" id="setup-help" aria-labelledby="help-title" tabindex="-1">
+        <h3 id="help-title">Free setup help for a limited time</h3>
+        <p>Leave your name and how to reach you. We'll reach out within 24 hours, usually the same day.</p>
+        <form id="help-form" novalidate data-endpoint="https://rogfassochneycezecxa.supabase.co/functions/v1/trial-request">
+          <div class="field">
+            <label for="h-name">Your name</label>
+            <input id="h-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="h-e-name">
+            <div class="err" id="h-e-name"></div>
+          </div>
+          <div class="field">
+            <label for="h-company">Company</label>
+            <input id="h-company" name="company" type="text" autocomplete="organization" maxlength="120" required aria-describedby="h-e-company">
+            <div class="err" id="h-e-company"></div>
+          </div>
+          <div class="field">
+            <label for="h-role">Your role</label>
+            <select id="h-role" name="role" required aria-describedby="h-e-role">
+                <option value="">Choose one</option>
+                <option>Owner</option>
+                <option value="PM">PM</option>
+                <option>Superintendent</option>
+                <option>Foreman</option>
+                <option>Pipelayer</option>
+                <option>Operator</option>
+                <option>Laborer</option>
+                <option>Other</option>
+            </select>
+            <div class="err" id="h-e-role"></div>
+          </div>
+          <div class="field">
+            <label for="h-email">Email</label>
+            <input id="h-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="h-e-email">
+            <div class="err" id="h-e-email"></div>
+          </div>
+          <div class="field">
+            <label for="h-phone">Phone <span class="opt">(optional, if you'd rather get a call)</span></label>
+            <input id="h-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" aria-describedby="h-e-phone">
+            <div class="err" id="h-e-phone"></div>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="h-website">Leave this field empty</label>
+            <input id="h-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <button class="btn btn-primary" type="submit" id="h-submit">Ask for setup help</button>
+          <div class="status" id="h-status" role="alert"></div>
+        </form>
+        <div class="thanks" id="h-thanks" tabindex="-1" hidden>
+          <h3>Got it</h3>
+          <p>We'll reach out within 24 hours, usually the same day.</p>
         </div>
-        <p>Or email</p>
-        <a class="mail" href="mailto:tfontaine@pipelayersbible.com">tfontaine@pipelayersbible.com</a>
       </aside>
     </div>
   </section>
@@ -1162,78 +1222,84 @@ form{display:grid;gap:18px}
 </script>
 <script>
 (function () {
-  var form = document.getElementById('trial-form');
-  if (!form) return;
-  var opened = Date.now();
-  var statusEl = document.getElementById('f-status');
-  var btn = document.getElementById('f-submit');
-  var thanks = document.getElementById('f-thanks');
+  // the trial form and the setup-help form both send to the trial-request edge function (same honeypot, fill-time and
+  // rate-limit guards). The setup-help form marks its message so Thomas sees it is a setup-help ask.
   var EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
   var PHONE = /^[0-9+().\-\s xextEXT]{7,40}$/;
   var CHECK = 'Check the marked field and send again.';
-  var FAIL = 'Sorry, that didn’t go through. Call or text Thomas at <a href="tel:+19094355250">(909) 435-5250</a> or email <a href="mailto:tfontaine@pipelayersbible.com">tfontaine@pipelayersbible.com</a>.';
-  var checks = [
-    ['name', function (v) { return v ? '' : 'Enter your name.'; }],
-    ['company', function (v) { return v ? '' : 'Enter your company.'; }],
-    ['role', function (v) { return v ? '' : 'Choose your role.'; }],
-    ['email', function (v) { return !v ? 'Enter an email address.' : EMAIL.test(v) ? '' : 'Check the email address.'; }],
-    ['phone', function (v) { return !v || PHONE.test(v) ? '' : 'Check the phone number, or leave it empty.'; }],
-    ['message', function (v) { return v.length <= 2000 ? '' : 'Keep the message under 2,000 characters.'; }]
-  ];
-  function val(n) { var el = form.elements[n]; return el ? String(el.value || '').trim() : ''; }
-  function setErr(n, msg) {
-    var el = form.elements[n], e = document.getElementById('e-' + (n === 'message' ? 'msg' : n === 'crew_size' ? 'crew' : n));
-    if (e) e.textContent = msg;
-    if (el) { if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); }
-  }
-  function validate() {
-    var first = null;
-    checks.forEach(function (c) { var m = c[1](val(c[0])); setErr(c[0], m); if (m && !first) first = form.elements[c[0]]; });
-    return first;
-  }
-  checks.forEach(function (c) {
-    var el = form.elements[c[0]];
-    // re-check a flagged field as it is corrected (on input, not on blur: clearing the message on blur would move the
-    // Send button out from under a finger that is tapping it)
-    var recheck = function () { if (el.getAttribute('aria-invalid') && !c[1](val(c[0]))) setErr(c[0], ''); };
-    el.addEventListener('input', recheck); el.addEventListener('change', recheck);
-  });
-  function done() {
-    form.hidden = true; thanks.hidden = false; thanks.focus();
-  }
-  form.addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    statusEl.className = 'status'; statusEl.innerHTML = '';
-    var bad = validate();
-    if (bad) { bad.focus(); return; }
-    var body = {
-      name: val('name'), company: val('company'), role: val('role'), email: val('email'),
-      phone: val('phone'), crew_size: val('crew_size'), state: val('state'), message: val('message'),
-      website: form.elements.website.value, elapsed_ms: Date.now() - opened
-    };
-    btn.disabled = true; btn.textContent = 'Sending…';
-    var ctl = 'AbortController' in window ? new AbortController() : null;
-    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
-    fetch(form.getAttribute('data-endpoint'), {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined
-    }).then(function (r) {
-      return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j && j.ok === true, j: j }; });
-    }).then(function (res) {
-      if (res.ok) { done(); return; }
-      if (res.j && res.j.error === 'invalid' && res.j.fields && res.j.fields.length) {
-        var firstBad = null;
-        res.j.fields.forEach(function (f) { setErr(f, 'Check this field.'); if (!firstBad && form.elements[f]) firstBad = form.elements[f]; });
-        var e = new Error('fields'); e.fields = true; e.first = firstBad; throw e;
-      }
-      throw new Error('failed');
-    }).catch(function (e) {
-      statusEl.className = 'status fail';
-      if (e && e.fields) { statusEl.textContent = CHECK; if (e.first) e.first.focus(); }
-      else statusEl.innerHTML = FAIL;
-    }).then(function () {
-      clearTimeout(timer); btn.disabled = false; btn.textContent = 'Send trial request';
+  var MAIL = '<a href="mailto:tfontaine@pipelayersbible.com">tfontaine@pipelayersbible.com</a>';
+  function wire(o) {
+    var form = document.getElementById(o.form);
+    if (!form) return;
+    var opened = Date.now();
+    var statusEl = document.getElementById(o.status), btn = document.getElementById(o.btn), thanks = document.getElementById(o.thanks);
+    var checks = [
+      ['name', function (v) { return v ? '' : 'Enter your name.'; }],
+      ['company', function (v) { return v ? '' : 'Enter your company.'; }],
+      ['role', function (v) { return v ? '' : 'Choose your role.'; }],
+      ['email', function (v) { return !v ? 'Enter an email address.' : EMAIL.test(v) ? '' : 'Check the email address.'; }],
+      ['phone', function (v) { return !v || PHONE.test(v) ? '' : 'Check the phone number, or leave it empty.'; }],
+      ['message', function (v) { return v.length <= 2000 ? '' : 'Keep the message under 2,000 characters.'; }]
+    ].filter(function (c) { return !!form.elements[c[0]]; });
+    function val(n) { var el = form.elements[n]; return el ? String(el.value || '').trim() : ''; }
+    function setErr(n, msg) {
+      var el = form.elements[n], e = document.getElementById(o.err(n));
+      if (e) e.textContent = msg;
+      if (el) { if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); }
+    }
+    function validate() {
+      var first = null;
+      checks.forEach(function (c) { var m = c[1](val(c[0])); setErr(c[0], m); if (m && !first) first = form.elements[c[0]]; });
+      return first;
+    }
+    checks.forEach(function (c) {
+      var el = form.elements[c[0]];
+      // re-check a flagged field as it is corrected (on input, not on blur: clearing the message on blur would move the
+      // Send button out from under a finger that is tapping it)
+      var recheck = function () { if (el.getAttribute('aria-invalid') && !c[1](val(c[0]))) setErr(c[0], ''); };
+      el.addEventListener('input', recheck); el.addEventListener('change', recheck);
     });
-  });
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      statusEl.className = 'status'; statusEl.innerHTML = '';
+      var bad = validate();
+      if (bad) { bad.focus(); return; }
+      var body = {
+        name: val('name'), company: val('company'), role: val('role'), email: val('email'),
+        phone: val('phone'), crew_size: val('crew_size'), state: val('state'), message: o.message ? o.message(val('message')) : val('message'),
+        website: form.elements.website.value, elapsed_ms: Date.now() - opened
+      };
+      btn.disabled = true; btn.textContent = 'Sending…';
+      var ctl = 'AbortController' in window ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+      fetch(form.getAttribute('data-endpoint'), {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j && j.ok === true, j: j }; });
+      }).then(function (res) {
+        if (res.ok) { form.hidden = true; thanks.hidden = false; thanks.focus(); return; }
+        if (res.j && res.j.error === 'invalid' && res.j.fields && res.j.fields.length) {
+          var firstBad = null;
+          res.j.fields.forEach(function (f) { setErr(f, 'Check this field.'); if (!firstBad && form.elements[f]) firstBad = form.elements[f]; });
+          var e = new Error('fields'); e.fields = true; e.first = firstBad; throw e;
+        }
+        throw new Error('failed');
+      }).catch(function (e) {
+        statusEl.className = 'status fail';
+        if (e && e.fields) { statusEl.textContent = CHECK; if (e.first) e.first.focus(); }
+        else statusEl.innerHTML = o.fail;
+      }).then(function () {
+        clearTimeout(timer); btn.disabled = false; btn.textContent = o.label;
+      });
+    });
+  }
+  wire({ form: 'trial-form', status: 'f-status', btn: 'f-submit', thanks: 'f-thanks', label: 'Send trial request',
+    err: function (n) { return 'e-' + (n === 'message' ? 'msg' : n === 'crew_size' ? 'crew' : n); },
+    fail: 'Sorry, that didn’t go through. Call or text Thomas at <a href="tel:+19094355250">(909) 435-5250</a> or email ' + MAIL + '.' });
+  wire({ form: 'help-form', status: 'h-status', btn: 'h-submit', thanks: 'h-thanks', label: 'Ask for setup help',
+    err: function (n) { return 'h-e-' + n; },
+    message: function () { return 'SETUP HELP REQUEST (free setup help form on the website). Reach out within 24 hours.'; },
+    fail: 'Sorry, that didn’t go through. Try again in a minute, or email ' + MAIL + '.' });
 })();
 </script>
 <script data-goatcounter="https://pipelayersbible.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
