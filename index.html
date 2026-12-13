@@ -173,6 +173,11 @@ section{padding:56px 0}
 .trial h2{color:#fff}
 .trial-lead{font-size:clamp(18px,4.6vw,21px);max-width:38em;color:var(--on-dark)}
 .trial-lead strong{color:var(--yellow)}
+.setup-help{margin:14px 0 0;font-size:17px;font-weight:600}
+.setup-help a{color:inherit;text-decoration:underline;white-space:nowrap}
+.trial .setup-help{color:var(--on-dark)}
+.addons-list{margin:6px 0 10px;padding-left:1.2em}
+.addons-list li{margin:4px 0}
 .steps{list-style:none;margin:32px 0 32px;padding:0;display:grid;gap:14px;counter-reset:s}
 @media (min-width:900px){.steps{grid-template-columns:repeat(3,1fr);gap:20px}}
 .steps li{counter-increment:s;background:var(--ink-2);border:1px solid var(--ink-3);border-radius:var(--r);padding:20px 20px 20px 76px;position:relative;min-height:88px}
@@ -431,6 +436,22 @@ form{display:grid;gap:18px}
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "The company plan is $99 a month for your company and 5 people, and $12 a month for each extra person, plus applicable tax. Try it free for 30 days first: your company account plus 5 people, with no credit card. The trial charges nothing; paying starts only when you tap Pay in the app. The company (office) login is free and doesn't count. Everyone else with a login is a person. Example: office + 6 on the crew = $99 + $12 = $111 a month. Pay for the year: 12 months for the price of 10. $990 for the company and 5 people, $120 a year for each extra person. Start your plan before the trial ends and this price is locked for 12 months. A pipelayer on his own can get the individual plan: $15 a month or $144 a year, and the first 30 days are free. It doesn't include Confined Space permits, field tickets, Records or Report a problem. The calculators and guides on this site are free, with no account."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can we get more AI or more storage? (add-ons)",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, on a paid plan. Each AI add-on adds one more full set of your plan's AI allowance (questions and photo reads, day and month); they add up. AI Boost: just you, 1 day $5 or 30 days $9; company, $5 a person for 30 days. Boost packs (company): 5 for $20 or 10 for $35, anyone in the company can use one at an AI limit for 1 day. AI Plus (company): one more full set of each person's AI allowance every month, $4 a person a month or $40 a year. Extra storage: +25 GB for $5 a month or $50 a year. All plus applicable tax."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can someone help us set it up?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Free setup help for a limited time: text Thomas at (909) 435-5250."
      }
     },
     {
@@ -763,6 +784,7 @@ form{display:grid;gap:18px}
       <p class="trial-lead" style="font-size:17px">After the trial: <strong>$99 a month for your company and the same 5 people</strong>, $12 a month for each extra person, plus applicable tax. AI: up to 10 questions a day and 60 a month per person. On a company plan the month total is shared by the crew. Stake, cutsheet and ticket photo reads have their own limits (<a href="#q-ai">how AI limits work</a>).</p>
       <p class="trial-lead" style="font-size:17px">The company (office) login is free and doesn't count. Everyone else with a login is a person. Example: office + 6 on the crew = $99 + $12 = $111 a month.</p>
       <p class="trial-lead" style="font-size:17px">Pay for the year: 12 months for the price of 10. $990 for the company and 5 people, $120 a year for each extra person. Start your plan before the trial ends and this price is locked for 12 months.</p>
+      <p class="trial-lead" style="font-size:17px">Need more AI or more storage on a plan? <a href="#q-addons" style="color:inherit">Add-ons</a>: AI Plus, AI Boost, Boost packs and extra storage.</p>
       <p class="trial-lead" style="font-size:17px">Your records are your company's. Export runs, daily reports and permits any time, and for at least 60 days after you stop.</p>
       <ol class="steps">
         <li>Send the email of whoever will run it, usually the superintendent.</li>
@@ -770,6 +792,7 @@ form{display:grid;gap:18px}
         <li>The crew installs it from the invite and starts logging runs.</li>
       </ol>
       <a class="btn btn-primary" href="#start">Try it with my crew</a>
+      <p class="setup-help" id="setup-help">Free setup help for a limited time &mdash; text Thomas <a href="sms:+19094355250">(909) 435-5250</a></p>
     </div>
   </section>
 
@@ -785,11 +808,12 @@ form{display:grid;gap:18px}
   <section class="solo" id="solo" aria-labelledby="solo-title" tabindex="-1">
     <div class="wrap">
       <div>
-        <p class="eyebrow">Just you</p>
+        <p class="eyebrow">Just for me</p>
         <h2 id="solo-title">Get it for myself</h2>
         <p>For a pipelayer on his own, no company needed: New Run, Quick Run, the calculators, Education &amp; Reference, Stats, Jobs, Ask and stake reading. AI: up to 10 questions a day and 60 a month, plus up to 10 stake reads a day and 25 a month.</p>
         <p><strong>Not in the individual plan:</strong> Confined Space permits, field tickets, Records or Report a problem. Those come with a company plan.</p>
         <p><strong>$15 a month, or $144 a year.</strong> Plus applicable tax. The first 30 days are free and charge nothing, no card. Before they're up, the app shows the price and a Pay by Card button; paying starts only when you tap it. After that your card is charged each month (or year) until you cancel. Cancel any time from Manage subscription; it stays on until the end of what you paid for.</p>
+        <p>Add-ons on a paid plan: <strong>AI Boost</strong> adds one more full set of your plan's AI allowance, for 1 day ($5) or 30 days ($9). <strong>Extra storage</strong>: +25 GB for $5 a month or $50 a year. Plus applicable tax. <a href="#q-addons">More on add-ons</a>.</p>
         <p class="opt">On a crew? Ask your company to invite you instead: it's on their plan.</p>
         <form id="solo-form" novalidate data-endpoint="https://rogfassochneycezecxa.supabase.co/functions/v1/individual-start">
           <div class="row2">
@@ -866,6 +890,21 @@ form{display:grid;gap:18px}
         <details id="q-seats">
           <summary>Bigger than 5 people?</summary>
           <div class="ans"><p>The free trial covers your company account plus 5 people. If more of your crew should try it, call or text Thomas at <a href="tel:+19094355250">(909) 435-5250</a> about more seats. On a plan, every person past the first 5 is $12 a month.</p></div>
+        </details>
+        <details id="q-addons">
+          <summary>Can we get more AI or more storage? (add-ons)</summary>
+          <div class="ans"><p>Yes, on a paid plan. Each AI add-on adds one more full set of your plan's AI allowance (questions and photo reads, day and month). They add up if you have more than one. All prices are plus applicable tax.</p>
+          <ul class="addons-list">
+            <li><strong>AI Boost</strong> adds one more full set of your plan's AI allowance. Just you: 1 day $5, or 30 days $9, from when you buy. Company: $5 a person for 30 days (the owner or office picks who).</li>
+            <li><strong>Boost packs</strong> (company): 5 for $20 or 10 for $35. Anyone in the company can use one when they hit an AI limit: one more full set of their AI allowance for 1 day.</li>
+            <li><strong>AI Plus</strong> (company): one more full set of each person's AI allowance every month. $4 a person a month, or $40 a year. Add it when you start your plan or any time after.</li>
+            <li><strong>Extra storage</strong> (photos and documents): +25 GB for $5 a month or $50 a year.</li>
+          </ul>
+          <p>The owner and office buy add-ons in the app under Settings, Account, Add-ons. Monthly add-ons ride on the plan's bill; taking one off takes effect at the end of what you paid for.</p></div>
+        </details>
+        <details id="q-setup">
+          <summary>Can someone help us set it up?</summary>
+          <div class="ans"><p>Yes. Free setup help for a limited time &mdash; text Thomas at <a href="sms:+19094355250">(909) 435-5250</a>. He'll help get your company, crew and first job set up.</p></div>
         </details>
         <details id="q-state">
           <summary>Does it work in my state?</summary>
@@ -1067,6 +1106,7 @@ form{display:grid;gap:18px}
       <aside class="contact-card dark" aria-labelledby="call-title">
         <h3 id="call-title">Prefer to call or text?</h3>
         <p class="big"><a href="tel:+19094355250">(909) 435-5250</a></p>
+        <p>Free setup help for a limited time &mdash; text Thomas.</p>
         <div class="contact-btns">
           <a class="btn btn-primary" href="tel:+19094355250">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call</a>
