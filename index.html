@@ -1215,6 +1215,16 @@ form[hidden],.thanks[hidden]{display:none}
     el.addEventListener('input', recheck); el.addEventListener('change', recheck);
   });
   help.addEventListener('change', function () { hint.hidden = !help.checked; });
+  // the app's Log In link ("Start a free 30-day trial") opens #start?email=... with the email typed there, so it isn't
+  // typed twice. A fragment: it never reaches a server or the counter, and it leaves the address bar at once.
+  (function carry() {
+    var m = /^#start\?(.*)$/.exec(location.hash || ''); if (!m) return;
+    var em = ''; try { em = String(new URLSearchParams(m[1]).get('email') || '').trim(); } catch (e) {}
+    try { history.replaceState(history.state, '', location.pathname + location.search + '#start'); } catch (e) {}
+    if (em && em.length <= 254 && EMAIL.test(em) && !form.elements.email.value) form.elements.email.value = em;
+    var s = document.getElementById('start'), go = function () { try { s.scrollIntoView({ behavior: 'instant', block: 'start' }); } catch (e) { s.scrollIntoView(); } };
+    if (s) { go(); if (document.readyState !== 'complete') window.addEventListener('load', go); }
+  })();
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     statusEl.className = 'status'; statusEl.innerHTML = '';
