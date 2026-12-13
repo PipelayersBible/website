@@ -1093,14 +1093,19 @@ form[hidden],.thanks[hidden]{display:none}
               <div class="err" id="e-phone"></div>
             </div>
             <div class="field">
-              <label for="f-crew">Crew size <span class="opt">(optional)</span></label>
-              <select id="f-crew" name="crew_size">
+              <label for="f-employees">How many employees?</label>
+              <select id="f-employees" name="employee_range" required aria-describedby="e-employees">
                 <option value="">Choose one</option>
-                <option>1-7</option>
-                <option>8-15</option>
-                <option>16-30</option>
-                <option>More than 30</option>
+                <option value="1-3">1–3</option>
+                <option value="4-5">4–5</option>
+                <option value="6-9">6–9</option>
+                <option value="10-14">10–14</option>
+                <option value="15-19">15–19</option>
+                <option value="20-49">20–49</option>
+                <option value="50-99">50–99</option>
+                <option value="100+">100 or more</option>
               </select>
+              <div class="err" id="e-employees"></div>
             </div>
           </div>
           <div class="field check">
@@ -1194,11 +1199,12 @@ form[hidden],.thanks[hidden]{display:none}
     ['role', function (v) { return v ? '' : 'Choose your role.'; }],
     ['email', function (v) { return !v ? 'Enter an email address.' : EMAIL.test(v) ? '' : 'Check the email address.'; }],
     ['state', function (v) { return v ? '' : 'Choose your state.'; }],
+    ['employee_range', function (v) { return v ? '' : 'Choose how many employees.'; }],
     ['phone', function (v) { return !v || PHONE.test(v) ? '' : 'Check the phone number, or leave it empty.'; }]
   ];
   function val(n) { var el = form.elements[n]; return el ? String(el.value || '').trim() : ''; }
   function setErr(n, msg) {
-    var el = form.elements[n], e = document.getElementById('e-' + (n === 'crew_size' ? 'crew' : n));
+    var el = form.elements[n], e = document.getElementById('e-' + (n === 'employee_range' ? 'employees' : n));
     if (e) e.textContent = msg;
     if (el) { if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); }
   }
@@ -1232,7 +1238,7 @@ form[hidden],.thanks[hidden]{display:none}
     if (bad) { bad.focus(); return; }
     var body = {
       name: val('name'), company: val('company'), email: val('email'), role: val('role'), state: val('state'),
-      phone: val('phone'), crew_size: val('crew_size'), help: !!help.checked,
+      phone: val('phone'), employee_range: val('employee_range'), help: !!help.checked,
       website: form.elements.website.value, elapsed_ms: Date.now() - opened
     };
     btn.disabled = true; btn.textContent = 'Starting…';
