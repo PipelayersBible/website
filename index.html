@@ -187,6 +187,23 @@ section{padding:56px 0}
 .steps li::before{content:counter(s);position:absolute;left:18px;top:18px;width:42px;height:42px;border-radius:50%;background:var(--yellow);color:var(--ink);font:700 22px/42px var(--head);text-align:center}
 
 /* goal */
+.know{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px;max-width:40em}
+@media (min-width:900px){.know{grid-template-columns:repeat(3,1fr);max-width:none}}
+.know li{background:var(--ink-2);border:1px solid var(--ink-3);border-radius:var(--r);padding:16px 18px;color:var(--on-dark-2);line-height:1.45}
+.know b{display:block;color:#fff;font-size:18px;margin-bottom:2px}
+.trial-check{margin:18px 0 0;max-width:46em;background:var(--ink-2);border:1px solid var(--ink-3);border-radius:var(--r);color:var(--on-dark-2)}
+.trial-check summary{cursor:pointer;padding:14px 18px;font-weight:700;color:#fff;min-height:44px}
+.trial-check ol{margin:0;padding:0 18px 16px 40px}
+.trial-check li{padding:3px 0;line-height:1.45}
+.terms-box{list-style:none;margin:14px 0;padding:14px 16px;background:var(--card);border:1px solid var(--rule);border-left:6px solid var(--yellow);border-radius:0 12px 12px 0;display:grid;gap:4px}
+.seat-calc{margin:0 0 18px;padding:14px 16px;border:1px solid var(--rule);border-radius:12px;background:var(--card)}
+.seat-calc label{font-weight:700;display:block;margin-bottom:6px}
+.sc-row{display:flex;gap:8px;align-items:center}
+.sc-row input{width:90px;text-align:center;font-size:18px;min-height:44px}
+.sc-step{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--rule);background:var(--canvas);font-size:22px;font-weight:700;cursor:pointer;color:var(--ink)}
+.seat-calc p{margin:8px 0 0}
+.thanks-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn-ghost-dark{background:transparent;color:var(--ink);border:2px solid var(--ink)}
 .goal{padding:56px 0 0}
 .goal blockquote{margin:0;border-left:8px solid var(--yellow);background:var(--card);border-radius:0 var(--r) var(--r) 0;padding:26px 24px;box-shadow:0 1px 2px rgba(17,19,24,.06)}
 .goal p{font-weight:700;font-size:clamp(20px,5vw,26px);line-height:1.4;color:var(--ink);margin:0 0 14px;max-width:34em}
@@ -380,11 +397,6 @@ form[hidden],.thanks[hidden]{display:none}
    "logo": "https://pipelayersbible.com/img/logo-192.png",
    "telephone": "+1-909-435-5250",
    "email": "tfontaine@pipelayersbible.com",
-   "founder": {
-    "@type": "Person",
-    "name": "Thomas Fontaine",
-    "jobTitle": "Pipelayer and underground foreman"
-   },
    "contactPoint": {
     "@type": "ContactPoint",
     "telephone": "+1-909-435-5250",
@@ -525,7 +537,7 @@ form[hidden],.thanks[hidden]{display:none}
      "name": "Bigger than 5 people?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "The free trial covers your company account plus 5 people. If more of your crew should try it, call or text Thomas at (909) 435-5250 about more seats. On a plan, every person past the first 5 is $12 a month."
+      "text": "The free trial covers your company account plus 5 people. If more of your crew should try it, call or text us at (909) 435-5250 about more seats. On a plan, every person past the first 5 is $12 a month."
      }
     },
     {
@@ -601,7 +613,7 @@ form[hidden],.thanks[hidden]{display:none}
     </a>
     <nav class="site-nav" aria-label="Main"><ul><li><a href="/" aria-current="page">Home</a></li><li><a href="/features/">What it does</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/guides/">Guides</a></li><li><a href="/#start" class="nav-cta">Try it free</a></li></ul></nav>
     <a class="top-signin" href="https://app.pipelayersbible.com">Sign in</a>
-    <a class="top-call" href="tel:+19094355250" aria-label="Call Thomas at (909) 435-5250">
+    <a class="top-call" href="tel:+19094355250" aria-label="Call (909) 435-5250, 7 a.m. to 4 p.m. Pacific">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
       <span class="word">Call</span> <span class="num">(909) 435-5250</span>
     </a>
@@ -618,7 +630,7 @@ form[hidden],.thanks[hidden]{display:none}
           <a class="btn btn-primary" href="#start">Try it with my crew</a>
           <a class="btn btn-ghost" href="#solo">Get it for myself</a>
         </div>
-        <p class="hero-note">Crew: 30 days free for your company and 5 people. Just you: grade sheets and calculators, start today, the first 30 days are free. No credit card either way. Built by an underground foreman.</p>
+        <p class="hero-note">Crew: 30 days free for your company and 5 people. Just you: grade sheets and calculators, start today, the first 30 days are free. No credit card either way. Built by an underground contractor, for underground crews.</p>
       </div>
       <div class="hero-phone phone">
         <img src="/img/shot-office-busy.webp" width="560" height="1212" decoding="async" alt="Company Home in the app for an example company: 4 active runs and 1 active permit under Live now, 5 daily reports signed today, 3 delays and extra work, and 5 jobs underway starting with Main St Sewer Replacement">
@@ -635,7 +647,7 @@ form[hidden],.thanks[hidden]{display:none}
         <div><dt>What it costs</dt><dd>Company: $99 a month for your company and 5 people, $12 for each extra person, or pay for the year and get 12 months for the price of 10. Just you: $15 a month. 30 days free, no card. <a href="#q-cost">More</a></dd></div>
         <div><dt>Getting it</dt><dd>iPhone and Android, no app store. It installs from the link in your email. <a href="#q-phone">How</a></dd></div>
         <div><dt>No signal</dt><dd>Runs, calculators and permits work offline and send later. <a href="#offline">What needs signal</a></dd></div>
-        <div><dt>Who built it</dt><dd>Thomas Fontaine, a pipelayer and underground foreman. <a href="#about">Who's behind it</a>. Call or text <a href="tel:+19094355250">(909) 435-5250</a>.</dd></div>
+        <div><dt>Help</dt><dd>Email <a href="mailto:tfontaine@pipelayersbible.com">tfontaine@pipelayersbible.com</a> any time. Call <a href="tel:+19094355250">(909) 435-5250</a>, 7 a.m. to 4 p.m. Pacific. <a href="#about">Who's behind it</a></dd></div>
       </dl>
     </div>
   </section>
@@ -823,12 +835,31 @@ form[hidden],.thanks[hidden]{display:none}
       <p class="eyebrow">On a real job</p>
       <h2 id="trial-title">Free 30-day trial</h2>
       <p class="trial-lead"><strong>Company account plus 5 people.</strong> No card, and nothing is charged until you tap Pay.</p>
+      <ul class="know" aria-label="What the office knows at the end of each day">
+        <li><b>What each crew installed.</b> Footage from the runs, on the foreman's signed daily.</li>
+        <li><b>What held them up.</b> Delays logged in the trench, with the time they started and stopped.</li>
+        <li><b>What needs you.</b> Extra work, failed equipment checks and missing dailies, flagged for the office.</li>
+      </ul>
       <ol class="steps">
         <li>Fill in the trial form.</li>
         <li>Open the email on your phone and choose a password.</li>
         <li>Add your crew.</li>
       </ol>
       <a class="btn btn-primary" href="#start">Start my free trial</a>
+      <details class="trial-check">
+        <summary>Try it with one crew: a week's checklist</summary>
+        <ol>
+          <li>Give the 5 trial logins to one crew: a foreman, a pipelayer, an operator and whoever reviews the work. The office keeps the company login.</li>
+          <li>Time the foreman's daily and the office's follow-up against how you do it now.</li>
+          <li>Check a day's footage and labor hours against a day you already know.</li>
+          <li>Log a delay in the trench and follow it to the office. Note who follows up.</li>
+          <li>Work with no signal, then reconnect. The office should get one complete record.</li>
+          <li>Correct a signed daily and open both versions.</li>
+          <li>Try a day with no pipe laid.</li>
+          <li>Export the hours spreadsheet and have the office run it through payroll or job cost.</li>
+          <li>Remove a test crew member and check the company still has his records.</li>
+        </ol>
+      </details>
       <p class="setup-help">Free setup help for a limited time: tick <a href="#start">I'd like help setting up</a> on the form. We'll reach out within 24 hours, usually the same day.</p>
       <ul class="trial-bullets">
         <li>Crew joins from a text link, no email.</li>
@@ -841,10 +872,10 @@ form[hidden],.thanks[hidden]{display:none}
   <section class="goal" id="about" aria-labelledby="about-title" tabindex="-1">
     <div class="wrap">
       <h2 id="about-title">Who's behind it</h2>
-      <p class="about">The Pipelayer's Bible is made by Desert Infrastructure Group, owned by Thomas Fontaine, an underground foreman. Desert Infrastructure Group is the company in the <a href="https://app.pipelayersbible.com/terms.html">Terms of Use</a> and the one you pay for a plan. It's new, so there are no customer reviews on this site yet. Ask Thomas anything: call or text <a href="tel:+19094355250">(909) 435-5250</a> or email <a href="mailto:tfontaine@pipelayersbible.com">tfontaine@pipelayersbible.com</a>.</p>
+      <p class="about">The Pipelayer's Bible is made by Desert Infrastructure Group, an underground contractor. It was built for underground crews by people who run them. Desert Infrastructure Group is the company in the <a href="https://app.pipelayersbible.com/terms.html">Terms of Use</a> and the one you pay for a plan. It's new, so there are no customer reviews on this site yet.</p>
+      <p class="about"><b>Help:</b> Email <a href="mailto:tfontaine@pipelayersbible.com">tfontaine@pipelayersbible.com</a> any time. Call <a href="tel:+19094355250">(909) 435-5250</a>, 7 a.m. to 4 p.m. Pacific.</p>
       <blockquote>
-        <p>Our goal is simple: get real feedback from real crews to make the best product possible. I work directly with every company that tries it, and fixes go out fast.</p>
-        <cite>Thomas Fontaine</cite>
+        <p>Our goal is simple: get real feedback from real crews and make the best product we can. We work directly with every company that tries it, and fixes go out fast.</p>
       </blockquote>
     </div>
   </section>
@@ -862,7 +893,7 @@ form[hidden],.thanks[hidden]{display:none}
           <li><strong>Works with no signal.</strong> Runs and calculators work in the hole; AI reading needs a connection.</li>
           <li><strong>Keep a record.</strong> Save each run as a PDF with its photos and check shots.</li>
         </ul>
-        <p class="solo-price"><strong>$15 a month or $144 a year</strong>, plus applicable tax. <strong>The first 30 days are free.</strong> No card. Nothing is charged until you tap Pay in the app.</p>
+        <p class="solo-price"><strong>The first 30 days are free.</strong> No card. Then $15 a month or $144 a year, plus applicable tax: you pick when you pay, in the app. Nothing is charged until you tap Pay. Payments aren't refunded, except where the law requires it or we end your plan without cause (Terms 7.6).</p>
         <p class="opt">On a crew? Ask your company to invite you instead: it's on their plan.</p>
         <form id="solo-form" novalidate data-endpoint="https://rogfassochneycezecxa.supabase.co/functions/v1/individual-start">
           <div class="row2">
@@ -878,12 +909,6 @@ form[hidden],.thanks[hidden]{display:none}
               <div class="err" id="es-email"></div>
             </div>
           </div>
-          <fieldset class="field pick" aria-describedby="s-pay-hint">
-            <legend>If you keep it after the 30 free days</legend>
-            <label><input type="radio" name="interval" value="month" checked> Monthly, $15</label>
-            <label><input type="radio" name="interval" value="year"> Yearly, $144</label>
-            <div class="opt" id="s-pay-hint">Nothing is charged now, and there's no card. Before the free days end, the app shows this price with a Pay button; paying starts only if you tap it. Plus applicable tax. Payments aren't refunded, except where the law requires it or we end your plan without cause (Terms 7.6).</div>
-          </fieldset>
           <div class="field check">
             <label><input type="checkbox" name="agree" id="s-agree" aria-describedby="es-agree"><span>I agree to the <a href="https://app.pipelayersbible.com/terms.html">Terms of Use</a> and the <a href="https://app.pipelayersbible.com/privacy.html">Privacy Policy</a>.</span></label>
             <div class="err" id="es-agree"></div>
@@ -899,7 +924,9 @@ form[hidden],.thanks[hidden]{display:none}
         </form>
         <div class="thanks" id="s-thanks" tabindex="-1" hidden>
           <h3>Check your email</h3>
-          <p>We sent a link to that address just now. Open it on your phone, choose a password, and the app opens. If it isn't there in a few minutes, check spam or junk. Your first 30 days are free, and nothing is charged until you tap Pay in the app.</p>
+          <p>We sent a link to <b id="s-sent-to">that address</b> just now. Open it on your phone, choose a password, and the app opens. If it isn't there in a few minutes, check spam or junk. Your first 30 days are free, and nothing is charged until you tap Pay in the app.</p>
+          <div class="thanks-acts"><button type="button" class="btn btn-ghost-dark" id="s-again">Send It Again</button><button type="button" class="btn btn-ghost-dark" id="s-change">Wrong Email? Change It</button></div>
+          <p class="opt" id="s-again-msg" role="status"></p>
         </div>
         <div class="solo-more">
           <details>
@@ -968,7 +995,7 @@ form[hidden],.thanks[hidden]{display:none}
         </details>
         <details id="q-seats">
           <summary>Bigger than 5 people?</summary>
-          <div class="ans"><p>The free trial covers your company account plus 5 people. If more of your crew should try it, call or text Thomas at <a href="tel:+19094355250">(909) 435-5250</a> about more seats. On a plan, every person past the first 5 is $12 a month.</p></div>
+          <div class="ans"><p>The free trial covers your company account plus 5 people. If more of your crew should try it, call or text us at <a href="tel:+19094355250">(909) 435-5250</a> about more seats. On a plan, every person past the first 5 is $12 a month.</p></div>
         </details>
         <details id="q-addons">
           <summary>Can we get more AI? (AI add-ons)</summary>
@@ -1051,7 +1078,18 @@ form[hidden],.thanks[hidden]{display:none}
       <div>
         <p class="eyebrow">Free 30-day trial</p>
         <h2 id="start-title">Start my free trial</h2>
-        <p>Your company's trial starts right away. We email you a link: open it on your phone, choose a password, and add your crew.</p>
+        <p>Your company's trial starts right away. We email you a link: open it on your phone or computer, choose a password, and add your crew.</p>
+        <ul class="terms-box" aria-label="Trial terms">
+          <li><b>30 days free.</b> Your company login plus 5 people.</li>
+          <li><b>No card.</b> Nothing is charged until you tap Pay.</li>
+          <li><b>Then $99 a month</b> for the company and 5 people, $12 for each extra person, plus applicable tax. The company (office) login is free.</li>
+        </ul>
+        <div class="seat-calc" id="seat-calc">
+          <label for="sc-n">People with a login, not counting the office</label>
+          <div class="sc-row"><button type="button" class="sc-step" data-d="-1" aria-label="One fewer">&minus;</button><input id="sc-n" type="number" inputmode="numeric" min="1" max="500" value="5" aria-describedby="sc-out"><button type="button" class="sc-step" data-d="1" aria-label="One more">+</button></div>
+          <p id="sc-out" aria-live="polite"><b>$99 a month</b>, or $990 a year. Plus applicable tax.</p>
+          <p class="opt">Only people who sign in count.</p>
+        </div>
         <noscript><p class="status fail">This form needs JavaScript. Email tfontaine@pipelayersbible.com and we'll set it up for you.</p></noscript>
         <form id="trial-form" novalidate data-endpoint="https://rogfassochneycezecxa.supabase.co/functions/v1/company-start">
           <div class="row2">
@@ -1153,7 +1191,7 @@ form[hidden],.thanks[hidden]{display:none}
             </div>
             <div class="field">
               <label for="f-employees">How many employees?</label>
-              <select id="f-employees" name="employee_range" required aria-describedby="e-employees">
+              <select id="f-employees" name="employee_range" required aria-describedby="e-employees-hint e-employees">
                 <option value="">Choose one</option>
                 <option value="1-3">1–3</option>
                 <option value="4-5">4–5</option>
@@ -1164,6 +1202,7 @@ form[hidden],.thanks[hidden]{display:none}
                 <option value="50-99">50–99</option>
                 <option value="100+">100 or more</option>
               </select>
+              <div class="opt" id="e-employees-hint">This only helps us set you up. It doesn't change the price or send any invites. You invite your crew yourself, after you sign in.</div>
               <div class="err" id="e-employees"></div>
             </div>
           </div>
@@ -1177,7 +1216,7 @@ form[hidden],.thanks[hidden]{display:none}
           </div>
           <div class="form-foot">
             <button class="btn btn-primary" type="submit" id="f-submit">Start my free trial</button>
-            <small>No card. We use this only for your trial and to contact you about it.</small>
+            <small>No card. We use this only for your trial and to contact you about it. By starting you agree to the <a href="https://app.pipelayersbible.com/terms.html">Terms of Use</a> and <a href="https://app.pipelayersbible.com/privacy.html">Privacy Policy</a>.</small>
           </div>
           <div class="status" id="f-status" role="alert"></div>
         </form>
@@ -1235,7 +1274,7 @@ form[hidden],.thanks[hidden]{display:none}
 (function () {
   // self_trial: the ONE trial form. It posts to the company-start edge function, which starts the company's 30-day trial
   // and emails a set-password link (same honeypot, fill-time and rate-limit guards as before). "I'd like help setting up" tells
-  // Thomas to reach out within 24 hours. If self sign-up is switched off, the server answers mode 'request' (Thomas sets it up).
+  // us to reach out within 24 hours. If self sign-up is switched off, the server answers mode 'request' (we set it up by hand).
   var EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
   var PHONE = /^[0-9+().\-\s xextEXT]{7,40}$/;
   var MAIL = '<a href="mailto:tfontaine@pipelayersbible.com">tfontaine@pipelayersbible.com</a>';
@@ -1311,7 +1350,7 @@ form[hidden],.thanks[hidden]{display:none}
       if (res.ok) {
         if (res.j.mode === 'request') {
           document.getElementById('f-thanks-h').textContent = 'Request sent';
-          document.getElementById('f-thanks-p').textContent = 'Thomas will set up your company, usually the same day, and email you a link to choose your password.';
+          document.getElementById('f-thanks-p').textContent = 'We\u2019ll set up your company, usually the same day, and email you a link to choose your password.';
         } else document.getElementById('f-thanks-help').hidden = !body.help;
         form.hidden = true; thanks.hidden = false; thanks.focus(); return;
       }
@@ -1334,13 +1373,15 @@ form[hidden],.thanks[hidden]{display:none}
 (function () { /* web_dec11: "Get it for myself": the individual plan starts from here (edge function individual-start) */
   var form = document.getElementById('solo-form');
   if (!form) return;
-  var opened = Date.now(), st = document.getElementById('s-status'), btn = document.getElementById('s-submit'), thanks = document.getElementById('s-thanks');
+  var opened = Date.now(), st = document.getElementById('s-status'), btn = document.getElementById('s-submit'), thanks = document.getElementById('s-thanks'), sentTo = '';
+  // onboard_dec13 #5: show the address half hidden so a typo is easy to spot (j•••@gmail.com)
+  function mask(e) { var i = e.indexOf('@'); if (i < 1) return e; var u = e.slice(0, i); return (u.length <= 2 ? u.charAt(0) : u.slice(0, 2)) + '\u2022\u2022\u2022' + e.slice(i); }
   var EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
-  var CALL = ' Call or text Thomas at <a href="tel:+19094355250">(909) 435-5250</a> or email <a href="mailto:tfontaine@pipelayersbible.com">tfontaine@pipelayersbible.com</a>.';
+  var CALL = ' Call <a href="tel:+19094355250">(909) 435-5250</a> (7 a.m. to 4 p.m. Pacific) or email <a href="mailto:tfontaine@pipelayersbible.com">tfontaine@pipelayersbible.com</a>.';
   var WHY = {
     already: 'This email already started a plan. Open the invite email we sent, or sign in at <a href="https://app.pipelayersbible.com">app.pipelayersbible.com</a>.',
-    has_account: 'This email already has an account. Sign in at <a href="https://app.pipelayersbible.com">app.pipelayersbible.com</a>, then pick your own plan in Settings &rsaquo; Your plan.',
-    rate: 'Too many tries from this connection today. Try again tomorrow, or reach Thomas.' + CALL,
+    has_account: 'This email already has an account. Sign in at <a href="https://app.pipelayersbible.com">app.pipelayersbible.com</a>. If you have no plan, the Home screen shows Monthly and Yearly.',
+    rate: 'Too many tries from this connection today. Try again tomorrow, or reach us.' + CALL,
     off: 'Starting a plan from the website isn\u2019t open yet.' + CALL,
     server: 'Sorry, that didn\u2019t go through. Try again in a minute.' + CALL
   };
@@ -1356,20 +1397,49 @@ form[hidden],.thanks[hidden]{display:none}
   form.addEventListener('submit', function (ev) {
     ev.preventDefault(); st.className = 'status'; st.innerHTML = '';
     var bad = check(); if (bad) { bad.focus(); return; }
-    var iv = form.querySelector('input[name="interval"]:checked');
-    var body = { name: v('name'), email: v('email'), interval: iv ? iv.value : 'month', agree: true, website: form.elements.website.value, elapsed_ms: Date.now() - opened };
+    var body = { name: v('name'), email: v('email'), agree: true, website: form.elements.website.value, elapsed_ms: Date.now() - opened };
     btn.disabled = true; btn.textContent = 'Starting\u2026';
     var ctl = 'AbortController' in window ? new AbortController() : null, timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
     fetch(form.getAttribute('data-endpoint'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j && j.ok === true, j: j || {} }; }); })
       .then(function (res) {
-        if (res.ok) { form.hidden = true; thanks.hidden = false; thanks.focus(); return; }
+        if (res.ok) { sentTo = body.email; document.getElementById('s-sent-to').textContent = mask(sentTo); form.hidden = true; thanks.hidden = false; thanks.focus(); return; }
         if (res.j.error === 'invalid' && res.j.fields) { res.j.fields.forEach(function (f) { var el = form.elements[f]; err(f === 'agree' ? 'es-agree' : 'es-' + f, 'Check this.', el); }); st.className = 'status fail'; st.textContent = 'Check the marked field and send again.'; return; }
         st.className = 'status fail'; st.innerHTML = WHY[res.j.error] || WHY.server;
       })
       .catch(function () { st.className = 'status fail'; st.innerHTML = 'No connection, or it took too long. Try again.' + CALL; })
       .then(function () { clearTimeout(timer); btn.disabled = false; btn.textContent = 'Start My 30 Free Days'; });
   });
+  var again = document.getElementById('s-again'), change = document.getElementById('s-change'), amsg = document.getElementById('s-again-msg');
+  again.addEventListener('click', function () { /* the server answers the same whether or not a link went out */
+    if (!sentTo || again.disabled) return;
+    again.disabled = true; again.textContent = 'Sending\u2026'; amsg.innerHTML = '';
+    var ctl = 'AbortController' in window ? new AbortController() : null, timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
+    fetch(form.getAttribute('data-endpoint'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ resend: true, email: sentTo, website: '', elapsed_ms: Date.now() - opened }), signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j && j.ok === true, j: j || {} }; }); })
+      .then(function (res) {
+        if (res.ok) { amsg.textContent = 'Sent again to ' + mask(sentTo) + '. Use the link in the newest email.'; again.textContent = 'Sent'; return; }
+        again.disabled = false; again.textContent = 'Send It Again';
+        amsg.innerHTML = res.j.error === 'rate' ? 'That\u2019s the most for today.' + CALL : 'That didn\u2019t go through. Try again in a minute.' + CALL;
+      })
+      .catch(function () { again.disabled = false; again.textContent = 'Send It Again'; amsg.innerHTML = 'No connection, or it took too long. Try again.' + CALL; })
+      .then(function () { clearTimeout(timer); });
+  });
+  change.addEventListener('click', function () {
+    thanks.hidden = true; form.hidden = false; amsg.innerHTML = ''; again.disabled = false; again.textContent = 'Send It Again';
+    var e = form.elements.email; e.value = ''; e.focus();
+  });
+})();
+</script>
+<script>
+(function () { /* company review: a seat calculator at the form. $99 covers the company and 5 people; $12 each after (yearly: $990, $120). */
+  var n = document.getElementById('sc-n'), out = document.getElementById('sc-out'); if (!n || !out) return;
+  function money(x) { return '$' + x.toLocaleString('en-US'); }
+  function show() { var k = Math.max(1, Math.min(500, parseInt(n.value, 10) || 1)), extra = Math.max(0, k - 5);
+    out.innerHTML = '<b>' + money(99 + 12 * extra) + ' a month</b>, or ' + money(990 + 120 * extra) + ' a year. Plus applicable tax.' + (extra ? ' (' + extra + (extra === 1 ? ' extra person' : ' extra people') + ' past the first 5.)' : ''); }
+  n.addEventListener('input', show);
+  document.querySelectorAll('#seat-calc .sc-step').forEach(function (b) { b.addEventListener('click', function () { n.value = Math.max(1, Math.min(500, (parseInt(n.value, 10) || 0) + parseInt(b.getAttribute('data-d'), 10))); show(); }); });
+  show();
 })();
 </script>
 <script src="/js/ladder.js" defer></script>
