@@ -87,6 +87,23 @@
 .next-list li{padding:9px 0;border-top:1px solid var(--rule)}
 .next-list li:first-child{border-top:0}
 .fine{font-size:15px;color:var(--muted);max-width:46em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.who{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border:1px solid var(--rule);border-radius:var(--r);overflow:hidden}
+.who th,.who td{padding:9px 8px;border-top:1px solid var(--rule);text-align:center;vertical-align:middle;line-height:1.35}
+.who thead th{background:var(--ink);color:#fff;font-size:14px;border-top:0}
+.who th[scope=row]{text-align:left;font-weight:600;color:var(--ink)}
+.who td{width:17%}
+.who .y{font-weight:800;color:#1D4D2E}
+.who .n{color:#9AA1AD}
+.who small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+@media (max-width:520px){.who{font-size:14px}.who th,.who td{padding:8px 4px}.who thead th{font-size:12px}}
+.dl4{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 16px 18px;margin:20px -16px 0;list-style:none;-webkit-overflow-scrolling:touch}
+.dl4>li{flex:0 0 72%;max-width:260px;scroll-snap-align:center}
+.dl4 .shot{margin:0;max-width:none}
+.dl4 .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--yellow);color:var(--ink);font-weight:800;margin-right:6px;font-size:15px}
+@media (min-width:900px){.dl4{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible;margin:24px 0 0;padding:8px 0 0;gap:28px}.dl4>li{max-width:none}.dl-swipe{display:none}}
+.dl-swipe{font-size:14px;color:var(--muted);margin:0}
+#delay .fine{margin-top:18px}
 </style>
 </head>
 <body>
@@ -123,17 +140,20 @@
     <p><span class="t t-you">Just you</span> On the $15 individual plan, and on the company plan too. <span class="t t-co">Company</span> Company plan only.</p>
     <p class="fine" id="solo-list"><strong>The $15 individual plan.</strong> One person, no company: New Run, Quick Run, stake reading, cutsheet import, run photos, Save to Phone, Stats and My Runs, Jobs, plan sets, the calculators, Education &amp; Reference, Ask and Send Feedback. Not included: Confined Space permits, Records, Job Summary, Report a problem, daily reports, 811 tickets, field tickets, and sending runs to a foreman or the office. Those come with a company plan. Your runs are kept on your phone and in your account, without their photos. On a new phone, Stats › My Runs › Restore Runs From Your Account brings them back. Photos stay on the phone that took them, so save the runs you need with Save to Phone. At the end of a run, Save to Phone makes the run's PDF, with its photos, as a file you keep. <a href="/#solo">Get it for myself</a></p>
     <p><span class="t t-ok">No signal OK</span> Works with no signal. <span class="t t-later">Sends later</span> Fill it in with no signal; it saves on the phone and sends when signal is back. <span class="t t-sig">Needs signal</span> Needs signal to work.</p>
-    <p class="fine" style="margin:0">Until something has sent, the only copy is on that phone. <span class="t t-next">Next update</span> Done and being tested; not in the app yet.</p>
+    <p class="fine" style="margin:0">Until something has sent, the only copy is on that phone. <span class="t t-next">New</span> Added this month.</p>
   </div>
   <ul class="jump" aria-label="Jump to">
     <li><a href="#flow">How it goes up</a></li>
+    <li><a href="#delay">A delay, start to finish</a></li>
+    <li><a href="#nopipe">Days with no pipe</a></li>
     <li><a href="#pipelayer">Pipelayer</a></li>
     <li><a href="#operator">Operator</a></li>
     <li><a href="#foreman">Foreman</a></li>
     <li><a href="#super">Super &amp; PM</a></li>
     <li><a href="#office">Office &amp; owner</a></li>
+    <li><a href="#who">Who can do what</a></li>
     <li><a href="#everyone">Everyone</a></li>
-    <li><a href="#next">Next update</a></li>
+    <li><a href="#next">Just added</a></li>
   </ul>
 
   <!-- FLOW:start -->
@@ -190,6 +210,36 @@
 <p class="flow-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg><span><b>And back down:</b> a run report can be sent back with the reason, and the pipelayer sees it on his phone.</span></p>
   </section>
   <!-- FLOW:end -->
+
+  <section class="role-sec" id="delay" aria-labelledby="h-dl">
+    <h2 id="h-dl">A delay, start to finish</h2>
+    <p class="role-lead">One example from a sample day: the crew hits a water service that isn't on the plans. Real screens, made-up data.</p>
+    <ol class="dl4" tabindex="0" aria-label="A delay, step by step (scrolls sideways on small screens)">
+      <li><figure class="shot"><div class="phone"><img src="/img/shot-delay-start.webp" width="560" height="1212" loading="lazy" decoding="async" alt="Run Notes on the phone: Delay picked, reason Utility conflict, Starts now, the run pauses until you end it, and a photo of the exposed lines added"></div>
+        <figcaption><b><span class="n">1</span>In the hole</b>Start Delay on the run and add a photo. The run pauses until it ends.</figcaption></figure></li>
+      <li><figure class="shot"><div class="phone"><img src="/img/shot-delay-daily.webp" width="560" height="1212" loading="lazy" decoding="async" alt="Daily report, Delays and Extra Work: a 1.25 hour utility conflict delay from the run with 4 on the crew, two idle machines and 2 photos, then 2.5 hours of owner-directed extra work marked Customer signed by Dana Whitfield, Owner’s rep"></div>
+        <figcaption><b><span class="n">2</span>On the daily</b>It’s already there, from the run. The foreman adds the crew, idle machines and photos.</figcaption></figure></li>
+      <li><figure class="shot"><div class="phone"><img src="/img/shot-delay-sign.webp" width="560" height="1212" loading="lazy" decoding="async" alt="Customer signature screen for owner-directed extra work: the description, 2.5 hours, crew of 3, the excavator used, a finger signature, the name Dana Whitfield and the title Owner’s rep"></div>
+        <figcaption><b><span class="n">3</span>Extra work, signed</b>The owner’s rep signs the extra work on the foreman’s phone.</figcaption></figure></li>
+      <li><figure class="shot"><div class="phone"><img src="/img/shot-delay-office.webp" width="560" height="1212" loading="lazy" decoding="async" alt="Delays and extra work for the office: the utility conflict delay for job 00-100 marked Reviewed by the office, with See 2 Photos, T&amp;M Ticket Sent and Back to New buttons"></div>
+        <figcaption><b><span class="n">4</span>In the office</b>The PM or office reviews it and marks the T&amp;M ticket sent.</figcaption></figure></li>
+    </ol>
+    <p class="dl-swipe" aria-hidden="true">Swipe for each step &rarr;</p>
+    <p class="fine">See the whole day: <a href="/samples/sample-daily-report.pdf">the signed daily report from this sample (PDF, 14 pages)</a>.</p>
+  </section>
+
+  <section class="role-sec" id="nopipe" aria-labelledby="h-np">
+    <h2 id="h-np">Days with no pipe</h2>
+    <p class="role-lead">Potholing, tie-ins, restoration, a rain day. The app doesn't need a run to record the day.</p>
+    <div class="area"><ul>
+      <li><b>The daily report still gets signed.</b> Crew, equipment, weather, delays and extra work, photos and the narrative, with no run. <span class="tg"><i class="t t-co">Company</i><i class="t t-later">Sends later</i></span></li>
+      <li><b>Time cards for each person</b>, the same as a pipe day. The signed hours go into the crew hours spreadsheet. <span class="tg"><i class="t t-co">Company</i></span></li>
+      <li><b>Log work without a run.</b> Footage, photos and a note, for laser crews or work with no grade sheet. <span class="tg"><i class="t t-co">Company</i><i class="t t-later">Sends later</i></span></li>
+      <li><b>Field tickets, fuel, hour meters and equipment checks.</b> None of them need a run. <span class="tg"><i class="t t-co">Company</i><i class="t t-later">Sends later</i></span></li>
+      <li><b>Toolbox talks, 811 tickets, confined space permits and inspections</b>, any day. <span class="tg"><i class="t t-co">Company</i></span></li>
+      <li><b>Other work on the job plan.</b> The PM or office adds quantities like demo or restoration by hand on the job page. <span class="tg"><i class="t t-co">Company</i><i class="t t-sig">Needs signal</i></span></li>
+    </ul></div>
+  </section>
 
   <section class="role-sec" id="pipelayer" aria-labelledby="h-pl">
     <h2 id="h-pl"><span class="role-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/></svg></span>For the pipelayer</h2>
@@ -342,7 +392,7 @@
       <div class="area"><h3>Records and exports</h3><ul>
         <li><b>Records.</b> Runs, daily reports, permits and problem reports. Search, filter by date, status, type and jobsite. <span class="tg"><i class="t t-co">Company</i><i class="t t-sig">Search needs signal</i></span></li>
         <li><b>Sealed run records.</b> A sealed original of each run PDF, so a later change to that file would show. <span class="tg"><i class="t t-co">Company</i><i class="t t-sig">Needs signal</i></span></li>
-        <li><b>Save as spreadsheet or PDF.</b> Production by day and crew hours by day for the office, and reports from Records. <span class="tg"><i class="t t-co">Company</i><i class="t t-sig">Needs signal</i></span></li>
+        <li><b>Save as spreadsheet or PDF.</b> Production by day and crew hours by day for the office, and reports from Records. See a <a href="/samples/sample-crew-hours-by-day.csv" download>sample crew hours spreadsheet</a> (made-up data, opens in Excel or Google Sheets). <span class="tg"><i class="t t-co">Company</i><i class="t t-sig">Needs signal</i></span></li>
         <li><b>Export for Records.</b> A package of a run, a permit or a whole job: every saved version, the photos and sealed copies, 811 ticket history, inspections, field tickets, job book and talks, with an index. <span class="tg"><i class="t t-co">Company</i><i class="t t-sig">Needs signal</i></span></li>
         <li><b>Company permits.</b> Every closed permit from every crew. They can't be changed or removed, and every version is kept. <span class="tg"><i class="t t-co">Company</i><i class="t t-sig">Needs signal</i></span></li>
         <li><b>Field tickets, all jobs.</b> Every ticket the crews filed. <span class="tg"><i class="t t-co">Company</i><i class="t t-sig">Needs signal</i></span></li>
@@ -365,6 +415,29 @@
     </div></div>
   </section>
 
+  <section class="role-sec" id="who" aria-labelledby="h-who">
+    <h2 id="h-who">Who can do what</h2>
+    <p class="role-lead">Set by the role you give each person. Crew means pipelayers, operators and laborers. Access is company-wide: a PM or super sees every job.</p>
+    <table class="who">
+      <thead><tr><th scope="col"><span class="sr">What</span></th><th scope="col">Crew</th><th scope="col">Foreman</th><th scope="col">Super &amp; PM</th><th scope="col">Owner</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Runs, stake reads, grade sheet, calculators, Ask</th><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr><th scope="row">Field tickets, fuel, hour meters, equipment checks</th><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr><th scope="row">See cost codes</th><td class="n" aria-label="No">–</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr><th scope="row">Approve or send back run reports</th><td class="n" aria-label="No">–</td><td class="y">✓<small>his crew</small></td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr><th scope="row">Sign the daily report</th><td class="n" aria-label="No">–</td><td class="y">✓</td><td class="y">✓<small>if the foreman didn’t</small></td><td class="y">✓<small>if the foreman didn’t</small></td></tr>
+      <tr><th scope="row">Send cutsheets to the crew</th><td class="n" aria-label="No">–</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr><th scope="row">Invite pipelayers, operators, laborers</th><td class="n" aria-label="No">–</td><td class="y">✓<small>if the company allows</small></td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr><th scope="row">Jobs, job plans and schedule</th><td class="n" aria-label="No">–</td><td class="n" aria-label="No">–</td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr><th scope="row">Review delays and extra work</th><td class="n" aria-label="No">–</td><td class="n" aria-label="No">–</td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr><th scope="row">Crews board and inspection review</th><td class="n" aria-label="No">–</td><td class="n" aria-label="No">–</td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr><th scope="row">Hours and daily exports, job package</th><td class="n" aria-label="No">–</td><td class="n" aria-label="No">–</td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr><th scope="row">Add or remove a PM or super</th><td class="n" aria-label="No">–</td><td class="n" aria-label="No">–</td><td class="n" aria-label="No">–</td><td class="y">✓</td></tr>
+      <tr><th scope="row">Plan, billing and AI add-on</th><td class="n" aria-label="No">–</td><td class="n" aria-label="No">–</td><td class="n" aria-label="No">–</td><td class="y">✓</td></tr>
+      </tbody>
+    </table>
+  </section>
+
   <section class="role-sec" id="everyone" aria-labelledby="h-ev">
     <h2 id="h-ev">For everyone</h2>
     <div class="area"><h3>The app itself</h3><ul>
@@ -380,15 +453,15 @@
   </section>
 
   <section class="role-sec" id="next" aria-labelledby="h-nx">
-    <h2 id="h-nx">In the next update</h2>
-    <p class="role-lead">Done and being tested. We'll mark each one here when it's in the app.</p>
+    <h2 id="h-nx">Just added</h2>
+    <p class="role-lead">New in the app this month.</p>
     <div class="area"><ul class="next-list">
-      <li><b>Crews board.</b> See every crew on one company screen and move a person to another crew in two taps. <span class="tg"><i class="t t-co">Company</i><i class="t t-next">Next update</i></span></li>
-      <li><b>Job photos for foremen.</b> Daily report, run and permit photos for the job, jump to a day. <span class="tg"><i class="t t-co">Company</i><i class="t t-next">Next update</i></span></li>
-      <li><b>A big "Laid to" button</b> on the grade sheet. <span class="tg"><i class="t t-you">Just you</i><i class="t t-next">Next update</i></span></li>
-      <li><b>811 on the daily report.</b> The ticket that covers the day and the date it's good through. <span class="tg"><i class="t t-co">Company</i><i class="t t-next">Next update</i></span></li>
-      <li><b>Time cards on days with no run</b>, and the daily report and workday on the job's own time zone. <span class="tg"><i class="t t-co">Company</i><i class="t t-next">Next update</i></span></li>
-      <li><b>Plain AI limit messages.</b> Which limit you reached and when it resets. <span class="tg"><i class="t t-you">Just you</i><i class="t t-next">Next update</i></span></li>
+      <li><b>Crews board.</b> See every crew on one company screen and move a person to another crew in two taps. <span class="tg"><i class="t t-co">Company</i><i class="t t-next">New</i></span></li>
+      <li><b>Job photos for foremen.</b> Daily report, run and permit photos for the job, jump to a day. <span class="tg"><i class="t t-co">Company</i><i class="t t-next">New</i></span></li>
+      <li><b>A big "Laid to" button</b> on the grade sheet. One tap marks the next row laid, or swipe a row. <span class="tg"><i class="t t-you">Just you</i><i class="t t-next">New</i></span></li>
+      <li><b>811 on the daily report.</b> The ticket that covers the day and the date it's good through. <span class="tg"><i class="t t-co">Company</i><i class="t t-next">New</i></span></li>
+      <li><b>Time cards on days with no run</b>, and the daily report and workday on the job's own time zone. <span class="tg"><i class="t t-co">Company</i><i class="t t-next">New</i></span></li>
+      <li><b>Plain AI limit messages.</b> Which limit you reached and when it resets. <span class="tg"><i class="t t-you">Just you</i><i class="t t-next">New</i></span></li>
     </ul></div>
     <p class="fine">Further out, not in the app yet: plan sheet reading, so Ask can answer from your plan sets (an add-on for company plans), and material takeoffs from your plan sets.</p>
   </section>
